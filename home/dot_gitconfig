@@ -1,0 +1,20 @@
+[init]
+       defaultBranch = main
+[user]
+       name = zernoshka
+       email = 44519853+zernoshka@users.noreply.github.com
+       signingkey = /home/zern/.ssh/id_ed25519.pub
+[gpg "ssh"]
+       allowedSignersFile = /home/zern/.ssh/allowed_signers
+[commit]
+       gpgsign = true
+[safe]
+       directory = /home/zern/trionline
+[alias]
+       adog = log --all --decorate --oneline --graph
+[gpg]
+       format = ssh
+[tag]
+       gpgsign = true
+[format]
+       signoff = true
