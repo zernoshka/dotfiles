@@ -20,8 +20,8 @@ return {
   opts = {
     workspaces = {
       {
-        name = "Developer",
-        path = "~/Repos/zernoshka/developer-notes",
+        name = "Brain",
+        path = "~/Documents/Brain",
       },
       -- {
       --   name = "work",
