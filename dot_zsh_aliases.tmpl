@@ -23,11 +23,14 @@ if [ -n "$DISTROBOX_ENTER_PATH" ]; then
     hash -d factorio=/var/home/zern/.var/app/com.valvesoftware.Steam/.factorio/saves
 fi
 
+# Obsidian
+hash -d vault=~/Documents/Brain
+alias notes='cd ~/Documents/Brain && nvim .'
+
 hash -d zernoshka=~/Repos/zernoshka
 hash -d dotfiles=~zernoshka/dotfiles
 hash -d scripts=~zernoshka/scripts
 hash -d lab=~zernoshka/lab
-hash -d notes=~zernoshka/notes
 
 # Work aliases
 hash -d sn=~/Repos/SoftwareNorth
