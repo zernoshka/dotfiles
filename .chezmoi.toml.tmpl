@@ -21,6 +21,8 @@ sourceDir = {{ .chezmoi.config.sourceDir | quote }}
 name = "zernoshka"
 email = "git@zern.dev"
 hostname = {{ $hostname | quote }}
+username = "zern"
+home_path = "/var/home/zern"
 {{ if $isDevContainer }}
 sysarea = "devcontainer"
 {{ else if or (eq .chezmoi.hostname "macbook") (eq .chezmoi.hostname "polar") }}
