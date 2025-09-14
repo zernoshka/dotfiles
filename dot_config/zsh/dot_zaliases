@@ -38,6 +38,7 @@ alias notes='cd ~/Documents/Brain && nvim .'
 
 hash -d zernoshka=~/Repos/zernoshka
 hash -d dotfiles=~zernoshka/dotfiles
+hash -d snippets=~zernoshka/snippets
 hash -d scripts=~zernoshka/scripts
 hash -d lab=~zernoshka/lab
 
