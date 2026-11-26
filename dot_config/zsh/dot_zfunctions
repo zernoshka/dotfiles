@@ -101,3 +101,17 @@ aliases () {
 # Open man page in a browser
 alias manb="PAGER=\"col -b  | open -a /Applications/Safari.app -f\" man"
 
+age-encrypt() {
+  [[ -f "$1" ]] || { echo "File not found: $1" >&2; return 1; }
+  [[ ! -e "$1.age" ]] || { echo "Already exists: $1.age" >&2; return 1; }
+  : "${AGE_PUBLIC_KEY:?AGE_PUBLIC_KEY is not set}"
+  rage -r "$AGE_PUBLIC_KEY" -o "$1.age" "$1"
+}
+
+age-decrypt() {
+  [[ -f "$1" ]] || { echo "File not found: $1" >&2; return 1; }
+  [[ "$1" == *.age ]] || { echo "Expected .age file" >&2; return 1; }
+  local output="${1%.age}"
+  [[ ! -e "$output" ]] || { echo "Already exists: $output" >&2; return 1; }
+  rage -d -i ~/.config/age/identity.txt -o "$output" "$1"
+}
