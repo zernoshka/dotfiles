@@ -5,13 +5,14 @@
 #
 dev_packages=(
   # Docker
-  docker docker-compose
+  # docker docker-compose
   # Python
-  uv pipx python
+  # uv pipx python
   # Git
   jesseduffield/lazygit/lazygit git-delta
   # Data
-  jq xsv up
+  jq xan
+  # up
 )
 # brew tap oven-sh/bun
 # brew tap omnisharp/omnisharp-roslyn
@@ -45,11 +46,11 @@ brew_packages=(
   git tmux tz
   # xh - great curl alternative
   # https://github.com/ducaale/xh
-  xh
+  # xh
   # starship - fast, configurable terminal prompt written in Rust
   starship
   # trippy - ping and traceroute in one
-  trippy
+  # trippy
   # eza - drop-in replacement for ls
   eza
   # asciinema - used to create a textual video of a terminal sesssion
@@ -97,11 +98,11 @@ bob use 0.11.6
 brew_casks=(
   ghostty
   obsidian
-  firefox
-  bitwarden
+  # firefox
+  # bitwarden
 {{- if eq .sysarea "home"}}
   iina
-  discord
+  # discord
   scrivener
   calibre
   cryptomator
@@ -118,7 +119,6 @@ done
 apps=(
   904280696    # Things 3
   937984704    # Amphetamine
-  1464122853   # NextDNS
 )
 brew install mas
 for package in "${apps[@]}"; do
@@ -159,7 +159,7 @@ done
 
 
 cargo_packages=(
-  lazyllama
+  # lazyllama
 )
 for package in "${cargo_packages[@]}"; do
   echo "Installing Cargo tool: $package..."
@@ -170,7 +170,7 @@ done
 cargo_userscripts=()
 for package in "${cargo_userscripts[@]}"; do
   echo "Installing Cargo userscript: $package..."
-  cargo install --git https://github.com/zernoshka/scripts $package --force 
+  cargo install --git https://github.com/zernoshka/scripts $package --force
 done
 
 # {{- if eq .sysarea "work"}}
@@ -185,4 +185,3 @@ done
 #   curl -L -o ~/bin/$package https://raw.githubusercontent.com/zernoshka/scripts/main/$package.sh
 #   chmod +x ~/bin/$package
 # done
-
