@@ -1,6 +1,6 @@
 # dotfiles
 
-Luke's dotfiles provisioned with [`chezmoi`], and are designed to be;
+Zernoshka's dotfiles provisioned with [`chezmoi`], and are designed to be;
 
 - **Cross-platform**: These dotfiles work on macOS and Linux.
 - **Declarative**: Upon `apply`, relevant packages are installed and configured.
