@@ -11,6 +11,8 @@ non-login shells.
 
 ## Setup
 
+
+
 ```sh
 mkdir -p ~/Repos/zernoshka
 ```
@@ -20,6 +22,15 @@ First, clone the repository or download it and put it in the correct location:
 ```sh
 cd ~/Repos/zernoshka
 git clone git@github.com:zernoshka/dotfiles.git
+```
+
+First, edit the example chezmoi config and move it to the chezmoi config location.
+
+```sh
+mkdir -p ~/.config/chezmoi
+
+cp ~/Repos/zernoshka/dotfiles/example_chezmoi.toml \
+   ~/.config/chezmoi/chezmoi.toml
 ```
 
 Rename `example_chezmoi.toml` to `.chezmoi.toml`, fill it in, then initiate chezmoi:
