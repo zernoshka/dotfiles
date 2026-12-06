@@ -68,4 +68,3 @@ jrnl fic < "$TMPFILE"
 
 
 rm -f "$TMPFILE"
-

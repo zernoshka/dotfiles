@@ -21,7 +21,7 @@ nvim-purge() {
 # View largest disk usage
 alias largest='du -h 2> /dev/null | sort -hr | head -n20'
 
-# Opens a chooser that lets you inspect 
+# Opens a chooser that lets you inspect
 dci() {
   local id
   id=$(docker ps --filter "label=com.docker.compose.service" --format '{{.ID}}\t{{.Names}}\t{{.Label "com.docker.compose.service"}}' | \
