@@ -13,9 +13,19 @@ alias ll='ls -alF'
 alias la='ls -A'
 alias tree="ls -T"
 
+alias untar='tar -xvf'
+
 # dev
 alias lg='lazygit'
+alias g='git'
 alias cl='clear'
+alias gpgsign='gpg --detach-sign --armor "$@"'
+
+# grep
+alias grep='grep --color=always'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+alias diff='diff --color=auto'
 
 # less
 # Add `L` to the end of a command to use less
@@ -68,5 +78,3 @@ if [[ "$(uname)" == "Darwin" ]]; then
     # Add Homebrew to path
     hash -d icloud=~/Library/Mobile\ Documents/com~apple~CloudDocs/
 fi
-
-
