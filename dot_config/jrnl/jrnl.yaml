@@ -12,11 +12,11 @@ highlight: true
 indent_character: "|"
 journals:
   default:
-    journal: ~/Repos/zernoshka/jrnl/
+    journal: ~/Developer/jrnl/
     # timeformat: "%H:%M"
     folder: true
   fic:
-    journal: ~/Repos/zernoshka/fic/jrnl.txt
+    journal: ~/Developer/fic/jrnl.txt
     encrypt: true
 linewrap: 79
 tagsymbols: "@"

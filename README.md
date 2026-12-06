@@ -14,13 +14,13 @@ non-login shells.
 
 
 ```sh
-mkdir -p ~/Repos/zernoshka
+mkdir -p ~/Developer
 ```
 
 First, clone the repository or download it and put it in the correct location:
 
 ```sh
-cd ~/Repos/zernoshka
+cd ~/Developer
 git clone git@github.com:zernoshka/dotfiles.git
 ```
 
@@ -29,7 +29,7 @@ First, edit the example chezmoi config and move it to the chezmoi config locatio
 ```sh
 mkdir -p ~/.config/chezmoi
 
-cp ~/Repos/zernoshka/dotfiles/example_chezmoi.toml \
+cp ~/Developer/dotfiles/example_chezmoi.toml \
    ~/.config/chezmoi/chezmoi.toml
 ```
 

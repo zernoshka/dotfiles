@@ -60,7 +60,7 @@ while true; do
     echo "$INPUT" >> "$TMPFILE"
 done
 
-export JRNL="$HOME/Repos/zernoshka/fic"
+export JRNL="$HOME/Developer/fic"
 ~/.config/jrnl/scripts/pull.sh || return 1
 jrnl fic < "$TMPFILE"
 ~/.config/jrnl/scripts/commit.sh || return 1

@@ -19,7 +19,7 @@ vimcmd_symbol = '[V](bold green)'
 style = "bold purple dimmed"
 
 [directory.substitutions]
-'~/Repos/zernoshka' = '~zernoshka'
+'~/Developer' = '~dev'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)]($style) '

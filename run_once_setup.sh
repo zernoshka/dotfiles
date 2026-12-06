@@ -61,7 +61,7 @@ setup_linux() {
 }
 
 # Create directories
-mkdir -p ~/Repos/zernoshka
+mkdir -p ~/Developer
 if [[ "$SYSAREA" == "work" ]]; then
     mkdir -p ~/Repos/SoftwareNorth/TriOnline
 fi

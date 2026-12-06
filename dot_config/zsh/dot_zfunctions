@@ -67,9 +67,9 @@ clean_temp_files() {
 #
 # jrnl() {
 #     if [[ "$1" == "fic" ]]; then
-#         export JRNL="$HOME/Repos/zernoshka/fic"
+#         export JRNL="$HOME/Developer/fic"
 #     else
-#         export JRNL="$HOME/Repos/zernoshka/jrnl"
+#         export JRNL="$HOME/Developer/jrnl"
 #     fi
 #     ~/.config/jrnl/scripts/pull.sh || return 1
 #     command jrnl "$@" || return 1
