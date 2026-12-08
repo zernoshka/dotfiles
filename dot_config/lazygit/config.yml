@@ -1,8 +1,9 @@
 git:
   overrideGpg: true
-  paging:
-    colorArg: always
-    pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+  diffRenderers:
+    - colorArg: always
+      pager: delta --dark --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}"
+      type: rawGit
   mainBranches:
     - main
     - master
@@ -21,13 +22,4 @@ customCommands:
   - key: R
     context: commits
     command: git commit --allow-empty --amend --no-verify --message
-    subprocess: true
-  # - key: P
-  #   context: "global"
-  #   command: "git fetch && git push"
-  #   subprocess: true
-  - key: S
-    description: "Run branch-sync in Minitol container"
-    context: "global"
-    command: "mt sh branch-sync"
-    subprocess: true
+    output: terminal
