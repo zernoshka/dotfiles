@@ -20,6 +20,7 @@ style = "bold purple dimmed"
 
 [directory.substitutions]
 '~/Developer' = '~dev'
+'~/Developer/dotfiles' = '~dotfiles'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)]($style) '
@@ -30,7 +31,7 @@ tag_symbol = '🔖 '
 
 [git_status]
 stashed = ''
-disabled = true # WARN: You can disable this for perf
+disabled = true    # WARN: You can disable this for perf
 style = 'bold red'
 
 [line_break]
