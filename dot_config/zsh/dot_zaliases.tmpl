@@ -1,6 +1,4 @@
 # Chezmoi
-alias cm='chezmoi'
-alias cma='echo "Patching dotfiles..." && chezmoi apply && source $XDG_CONFIG_HOME/zsh/.zshrc'
 
 # xdg aliases
 hash -d config=$XDG_CONFIG_HOME
@@ -12,6 +10,9 @@ alias ls='eza'
 alias ll='ls -alF'
 alias la='ls -A'
 alias tree="ls -T"
+alias o='open'
+alias o.='open .'
+alias cwd='pwd | copy'
 
 alias untar='tar -xvf'
 
@@ -20,6 +21,14 @@ alias lg='lazygit'
 alias g='git'
 alias cl='clear'
 alias gpgsign='gpg --detach-sign --armor "$@"'
+
+# Rust
+alias cg="cargo"
+alias cgt="cargo test"
+alias cgtw="cargo test --workspace"
+alias cgtw="cargo watch -x test"
+alias cgs="cargo search --limit 20"
+alias cgi="cargo info"
 
 # grep
 alias diff='diff --color=auto'
@@ -33,6 +42,40 @@ alias jt='jrnl -to today'
 alias j0='jrnl -n 1 --edit'
 
 alias tz='tz -m'
+
+# Chezmoi
+alias cm='chezmoi'
+alias cma='chezmoi apply && source $XDG_CONFIG_HOME/zsh/.zshrc'
+alias cmd='chezmoi diff'
+alias cmcd='cd "$(chezmoi source-path)"'
+alias cme='chezmoi edit'
+
+# Atuin
+alias ah='atuin search'
+alias ahs='atuin stats'
+
+# Docker
+alias d='docker'
+alias ds='docker ps'
+alias dx='docker exec'
+
+# Kubectl
+alias k='kubectl'
+alias kc='kubectx'
+alias kn='kubens'
+
+# Mise
+alias mr='mise run'
+alias arst='mise'
+alias mi='mise install'
+alias mu='mise upgrade'
+alias ml='mise ls'
+
+# Brew
+alias br='brew'
+alias bri='brew install'
+alias brs='brew search'
+alias brci='brew install --cask'
 
 # Obsidian
 hash -d vault=~/Documents/Brain
@@ -76,4 +119,5 @@ alias chromium='flatpak run org.chromium.Chromium'
 if [[ "$(uname)" == "Darwin" ]]; then
     # Add Homebrew to path
     hash -d icloud=~/Library/Mobile\ Documents/com~apple~CloudDocs/
+    hash -d obsidian=~/Library/Mobile\ Documents/iCloud~md~obsidian/
 fi

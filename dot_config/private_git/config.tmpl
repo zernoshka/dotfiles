@@ -43,15 +43,92 @@
     template = ~/.config/git/gitmessage
 
 [alias]
+    # Status
+    s = status -sb
+    st = status
+    last = log -1 HEAD --stat
+
+    # Staging
+    a = add
+    aa = add --all
+    ap = add --patch
+    ai = add --interactive
+    au = add --update
+    unstage = restore --staged
+
+    # Commits
+    c = commit -V
+    ca = commit --amend
+    cam = commit --amend --no-edit
+
+    # Branches
+    b = branch --show-current
+    ba = branch --all
+    bd = branch -d
+    bD = branch -D
+    sw = switch
+    swc = switch -c
+    prev = checkout -
+    main = "!git switch main 2>/dev/null || git switch master"
+
+    # Diff
+    d = diff
+    ds = diff --staged
+    dw = diff --word-diff
+    du = diff --stat
+    dname = diff --name-only
+    conflicts = diff --name-only --diff-filter=U
+
+    # Log
     o = log --oneline
+    l = log --oneline --decorate
+    lg = log --oneline --decorate --graph
+    ll = log --pretty=format:'%C(yellow)%h%Creset %C(cyan)%an%Creset %s %Cgreen(%cr)%Creset'
     adog = log --all --decorate --oneline --graph
 
-    ; How to stash changes while keeping the changes in the working directory? (Git)
-    ; https://stackoverflow.com/a/60557208/1336788
-    stash-keep = "!f() { git stash store --message \"$(date +'%Y-%m-%d %H:%M:%S')\" \"$1\"; }; f $(git stash create)"
+    # Fetch / Pull / Push
+    f = fetch
+    fo = fetch origin
+    fa = fetch --all
+    pl = pull
+    ps = push
+    psu = push -u origin HEAD
 
-    ; quickly create a backup of the current branch
-    backup-branch = !git branch $(git rev-parse --abbrev-ref HEAD)--backup-$(date +%Y%m%d%H%M%S)
+    # Stash
+    ss = stash
+    sp = stash pop
+    sl = stash list
+    sd = stash drop
+    show-stash = stash show -p
+
+    # Reset / Undo
+    restore-all = restore .
+    restore-staged = restore --staged
+    undo = reset --soft HEAD~1
+
+    # Merge / Rebase
+    m = merge
+    rb = rebase
+    rbc = rebase --continue
+    rba = rebase --abort
+    rbs = rebase --skip
+
+    # Remote
+    remotes = remote -v
+    branches = branch -vv
+
+    # Maintenance
+    aliases = config --get-regexp '^alias\\.'
+    root = rev-parse --show-toplevel
+    current = branch --show-current
+    contributors = shortlog -sn
+
+    # Backup current branch
+    backup-branch = "!f() { git branch \"$(git branch --show-current)-backup-$(date +%Y%m%d%H%M%S)\"; }; f"
+
+    # Stash changes while keeping working tree intact
+    # https://stackoverflow.com/a/60557208/1336788
+    stash-keep = "!f() { git stash store --message \"$(date +'%Y-%m-%d %H:%M:%S')\" \"$(git stash create)\"; }; f"
 
 [log]
     # Use YYYY-MM-DD dates
