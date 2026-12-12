@@ -73,3 +73,15 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+
+.venv
+
+# Git
+.worktrees
+.wt
+
+# Claude
+.claude/worktrees
+**/.claude/settings.local.json
+**/.claude/*.lock
+**/.claude/.cc-writes/
