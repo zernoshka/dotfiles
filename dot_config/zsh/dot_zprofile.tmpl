@@ -1,0 +1,8 @@
+#!/usr/bin/env zsh
+
+[ -f "$HOME/.profile" ] && source "$HOME/.profile"
+
+# Initialize Homebrew once per login shell.
+
+{{ template "homebrew-init" . }}
+export PATH="$HOME/.local/share/bob/nvim-bin:$PATH"

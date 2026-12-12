@@ -2,6 +2,11 @@
 #
 # .zshrc is executed for interactive shells
 
+HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+mkdir -p "${HISTFILE:h}"
+SAVEHIST=10000
+HISTSIZE=10000
+
 [ -f $XDG_CONFIG_HOME/zsh/.zfunctions ] && . $XDG_CONFIG_HOME/zsh/.zfunctions
 [ -f $XDG_CONFIG_HOME/zsh/.zaliases ] && . $XDG_CONFIG_HOME/zsh/.zaliases
 
