@@ -6,58 +6,48 @@
 {{-   else if eq .chezmoi.os "linux" }}
 {{-     $fontDir = ".local/share/fonts" }}
 {{-   end }}
-["{{ $fontDir }}/JetBrainsMonoNerdFontMono-Regular.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/JetBrainsMono.tar.xz"
-    exact = true
-    strip_components = 1
-["{{ $fontDir }}/JetBrainsMonoNerdFontMono-Bold.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/JetBrainsMono.tar.xz"
-    exact = true
-    strip_components = 1
-["{{ $fontDir }}/JetBrainsMonoNerdFontMono-Italic.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/JetBrainsMono.tar.xz"
-    exact = true
-    strip_components = 1
-["{{ $fontDir }}/JetBrainsMonoNerdFontMono-BoldItalic.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.3.0/JetBrainsMono.tar.xz"
-    exact = true
-    strip_components = 1
 
-["{{ $fontDir }}/CaskaydiaMonoNerdFontMono-Regular.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip"
+# JetBrains Mono — Nerd Font Mono
+[jetbrains_mono]
+    type = "archive"
+    url = {{ gitHubLatestReleaseAssetURL "ryanoasis/nerd-fonts" "JetBrainsMono.tar.xz" | quote }}
+    format = "tar.xz"
+    include = [
+        "JetBrainsMonoNerdFontMono-Regular.ttf",
+        "JetBrainsMonoNerdFontMono-Italic.ttf",
+        "JetBrainsMonoNerdFontMono-Bold.ttf",
+        "JetBrainsMonoNerdFontMono-BoldItalic.ttf",
+    ]
     exact = true
-    strip_components = 1
-["{{ $fontDir }}/CaskaydiaMonoNerdFontMono-Bold.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip"
-    exact = true
-    strip_components = 1
-["{{ $fontDir }}/CaskaydiaMonoNerdFont-Italic.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip"
-    exact = true
-    strip_components = 1
-["{{ $fontDir }}/CaskaydiaMonoNerdFont-BoldItalic.ttf"]
-	type = "archive"
-	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip"
-    exact = true
-    strip_components = 1
+    refreshPeriod = "672h"
+    targetPath = "{{ $fontDir }}/JetBrainsMono"
 
-# Ioskeley Mono — Nerd Font Mono, SemiCondensed, Unhinted
+
+# Caskaydia Code — Nerd Font with ligatures
+[caskaydia_mono]
+    type = "archive"
+    url = {{ gitHubLatestReleaseAssetURL "ryanoasis/nerd-fonts" "CascadiaCode.zip" | quote }}
+    format = "zip"
+    include = [
+        "CaskaydiaCoveNerdFontMono-Regular.ttf",
+        "CaskaydiaCoveNerdFontMono-Italic.ttf",
+        "CaskaydiaCoveNerdFontMono-Bold.ttf",
+        "CaskaydiaCoveNerdFontMono-BoldItalic.ttf",
+    ]
+    exact = true
+    refreshPeriod = "672h"
+    targetPath = "{{ $fontDir }}/CaskaydiaCode"
+
+# Ioskeley Mono — Nerd Font Mono, Normal, Unhinted
 [ioskeley_mono]
     type = "archive"
     url = {{ gitHubLatestReleaseAssetURL "ahatem/IoskeleyMono" "IoskeleyMono-Term-NerdFont.zip" | quote }}
     format = "zip"
     include = [
-        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensed.ttf",
-        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedItalic.ttf",
-        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedBold.ttf",
-        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedBoldItalic.ttf",
+        "Normal/IoskeleyMonoTermNerdFontMono-Regular.ttf",
+        "Normal/IoskeleyMonoTermNerdFontMono-Italic.ttf",
+        "Normal/IoskeleyMonoTermNerdFontMono-Bold.ttf",
+        "Normal/IoskeleyMonoTermNerdFontMono-BoldItalic.ttf",
     ]
     exact = true
     stripComponents = 1
