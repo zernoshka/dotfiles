@@ -2,7 +2,8 @@
 #
 # .zshrc is executed for interactive shells
 
-HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+# HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
+HISTFILE=/dev/null
 mkdir -p "${HISTFILE:h}"
 SAVEHIST=10000
 HISTSIZE=10000
