@@ -10,6 +10,16 @@ encryption = "age"
     email = {{ $email | quote }}
     sysarea = {{ $sysarea | quote }}
 
+{{ if eq $sysarea "work" }}
+    {{ $workEmail := promptStringOnce . "workEmail" $email }}
+    {{ $gitOrgHost := promptStringOnce . "gitOrgHost" "github.com" }}
+    {{ $gitOrgName := promptStringOnce . "gitOrgName" "" }}
+
+        workEmail = {{ $workEmail | quote }}
+        gitOrgHost = {{ $gitOrgHost | quote }}
+        gitOrgName = {{ $gitOrgName | quote }}
+{{ end }}
+
 [age]
     command = "rage"
     recipient = "age1plt3ua9mudrz7e347uxgmyr9ne6gcrsr9x2592suczeyk9sx5qwsgf60rv"

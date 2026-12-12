@@ -1,0 +1,10 @@
+{{- if eq .sysarea "work" }}
+[includeIf "hasconfig:remote.*.url:https://{{ .gitOrgHost }}/{{ .gitOrgName }}/**"]
+    path = config.org
+
+[includeIf "hasconfig:remote.*.url:git@{{ .gitOrgHost }}:{{ .gitOrgName }}/**"]
+    path = config.org
+
+[includeIf "hasconfig:remote.*.url:ssh://git@{{ .gitOrgHost }}/{{ .gitOrgName }}/**"]
+    path = config.org
+{{- end }}
