@@ -1,0 +1,14 @@
+sourceDir = "{{ .chezmoi.sourceDir }}"
+encryption = "age"
+
+{{ $name := promptStringOnce . "name" "zernoshka" }}
+{{ $email := promptStringOnce . "email" "Email address" }}
+{{ $sysarea := promptChoiceOnce . "sysarea" "Machine environment" (list "home" "work" "server" "container") }}
+
+[data]
+    name = {{ $name | quote }}
+    email = {{ $email | quote }}
+    sysarea = {{ $sysarea | quote }}
+
+[age]
+    recipient = "age1plt3ua9mudrz7e347uxgmyr9ne6gcrsr9x2592suczeyk9sx5qwsgf60rv"

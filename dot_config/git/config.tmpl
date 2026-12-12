@@ -8,17 +8,17 @@
 
 [includeIf "hasconfig:remote.*.url:bitbucket.org"]
        # If the remote is bitbucket, it's a work repo
-       path = {{ .home_path }}/.config/git/config-work
+       path = {{ .chezmoi.homeDir }}/.config/git/config-work
 
 [includeIf "hasconfig:remote.*.url:github.com"]
        # If the remote is github, it's a personal repo
-       path = {{ .home_path }}/.config/git/config-personal
+       path = {{ .chezmoi.homeDir }}/.config/git/config-personal
 
 [core]
 
        editor = "nvim"
        pager = delta
-       excludesfile = {{ .home_path }}/.config/git/.gitignore
+       excludesfile = {{ .chezmoi.homeDir }}/.config/git/.gitignore
 
 
        # disable using git hooks completely.
@@ -64,7 +64,7 @@
 [log]
        # Use YYYY-MM-DD dates
        date = iso
-       
+
 [tag]
        # Had to turn this off due to lazygit never creating a tag
        gpgsign = false
@@ -79,7 +79,7 @@
 [pull]
        # Should be the default Git pull strategy
        rebase = true
-       
+
 [interactive]
        diffFilter = delta --color-only
 

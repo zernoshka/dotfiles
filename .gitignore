@@ -2,7 +2,6 @@
 /.chezmoidata
 !/.chezmoi*
 dot_aws/config
-.chezmoi.toml.tmpl
 age-identity.txt
 **/.DS_Store
 # Homebrew
