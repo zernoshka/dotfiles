@@ -8,6 +8,9 @@ git:
     - main
     - master
     - staging
+gui:
+  # Nerd Font is installed -> enable v3 icons.
+  nerdFontsVersion: "3"
 keybinding:
   commits:
     # When using lazygit inside of tmux with nvim binds the default binds to move commits up and down clash
