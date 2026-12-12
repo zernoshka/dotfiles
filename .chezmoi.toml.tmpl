@@ -9,6 +9,7 @@ encryption = "age"
     name = {{ $name | quote }}
     email = {{ $email | quote }}
     sysarea = {{ $sysarea | quote }}
+    gitUser = "zernoshka"
 
 {{ if eq $sysarea "work" }}
     {{ $workEmail := promptStringOnce . "workEmail" $email }}

@@ -7,14 +7,7 @@
     # Prevents Git from guessing an email if the configs below fail
     useConfigOnly = true
 
-[includeIf "hasconfig:remote.*.url:https://github.com/attmcojp/**"]
-  path = config.work
-
-[includeIf "hasconfig:remote.*.url:git@github.com:attmcojp/**"]
-  path = config.work
-
-[includeIf "hasconfig:remote.*.url:ssh://git@github.com/attmcojp/**"]
-  path = config.work
+{{ template "git-org" . }}
 
 [core]
     editor = "nvim"
@@ -124,17 +117,8 @@
     # Makes diffs 3-way, by including the code before either current or incoming change.
     conflictstyle = zdiff3
 
-[url "git@github.com:"]
-    insteadOf = "https://github.com/"
-
-[url "git@gitlab.com:"]
-    insteadOf = "https://gitlab.com/"
-
-[url "git@bitbucket.org:"]
-    insteadOf = "https://bitbucket.org/"
-
-[url "git@gitea.com:"]
-    insteadOf = "https://gitea.com/"
+[url "git@github.com:{{ .gitUser }}/"]
+  insteadOf = "https://github.com/{{ .gitUser }}/"
 
 [apply]
     # Remote trailing whitespaces
