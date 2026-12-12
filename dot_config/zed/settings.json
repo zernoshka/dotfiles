@@ -30,6 +30,9 @@
   "buffer_font_family": "IoskeleyMonoTerm Nerd Font Mono",
   "buffer_font_size": 14,
   "buffer_line_height": "comfortable",
+  "buffer_font_features": {
+    "zero": true,
+  },
 
   "ui_font_family": ".SystemUIFont",
   "ui_font_size": 15,
@@ -125,6 +128,9 @@
   "terminal": {
     "blinking": "terminal_controlled",
     "font_family": "IoskeleyMonoTerm Nerd Font Mono",
+    "font_features": {
+      "zero": true,
+    },
   },
 
   // ─────────────────────────────────────────────────────────────
