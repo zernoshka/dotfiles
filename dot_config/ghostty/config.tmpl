@@ -1,12 +1,12 @@
 # Start ZSH
 {{ if eq .chezmoi.os "darwin" -}}
 command = /opt/homebrew/bin/zsh --login --interactive
-font-size = 12
+font-size = 13
 # font-thicken = true
 # font-thicken-strength = 40
 {{ else if eq .chezmoi.os "linux" -}}
 # Optional: Adjust font size
-font-size = 11
+font-size = 12
 # command = /home/linuxbrew/.linuxbrew/bin/zsh --login --interactive
 command = /usr/bin/zsh --login --interactive
 # command = /usr/bin/bash -c 'distrobox enter dev'
@@ -16,10 +16,19 @@ command = /usr/bin/zsh --login --interactive
 
 theme = "Kanagawa Dragon"
 
-font-family = "CaskaydiaMono Nerd Font Mono"
-font-family-italic = "CaskaydiaMono Nerd Font Mono Italic"
-font-family-bold = "CaskaydiaMono Nerd Font Mono Bold"
-font-family-bold-italic = "CaskaydiaMono Nerd Font Mono Bold Italic"
+# font-family = "CaskaydiaMono Nerd Font Mono"
+# font-family-italic = "CaskaydiaMono Nerd Font Mono Italic"
+# font-family-bold = "CaskaydiaMono Nerd Font Mono Bold"
+# font-family-bold-italic = "CaskaydiaMono Nerd Font Mono Bold Italic"
+font-family = "IoskeleyMonoTerm Nerd Font"
+
+font-style = SemiCondensed
+font-style-bold = SemiCondensed Bold
+font-style-italic = SemiCondensed Italic
+font-style-bold-italic = SemiCondensed Bold Italic
+
+font-thicken = 0
+
 
 # Use xterm-256color to match tmux
 # Otherwise there is significant lag in Neovim

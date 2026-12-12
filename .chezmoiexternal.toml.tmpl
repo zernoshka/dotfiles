@@ -47,5 +47,20 @@
 	url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/CascadiaMono.zip"
     exact = true
     strip_components = 1
-{{- end }}
 
+# Ioskeley Mono — Nerd Font Mono, SemiCondensed, Unhinted
+[ioskeley_mono]
+    type = "archive"
+    url = {{ gitHubLatestReleaseAssetURL "ahatem/IoskeleyMono" "IoskeleyMono-Term-NerdFont.zip" | quote }}
+    format = "zip"
+    include = [
+        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensed.ttf",
+        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedItalic.ttf",
+        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedBold.ttf",
+        "SemiCondensed/IoskeleyMonoTermNerdFont-SemiCondensedBoldItalic.ttf",
+    ]
+    exact = true
+    stripComponents = 1
+    refreshPeriod = "672h"
+    targetPath = "{{ $fontDir }}/IoskeleyMono"
+{{- end }}
