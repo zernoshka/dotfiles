@@ -1,6 +1,7 @@
 distrobox.sh
 README.md
 TODO.md
+CLAUDE.md
 install.sh
 example_chezmoi.toml
 dot_config/nvim/lazy-lock.json
