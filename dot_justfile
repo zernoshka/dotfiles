@@ -23,4 +23,5 @@ debug:
 # You cannot use functions in mod declarations, unfortunately
 mod system '.config/just/system.just'
 mod dotfiles '.config/just/dotfiles.just'
+mod dev '.config/just/development.just'
 mod nvim '.config/just/nvim.just'
