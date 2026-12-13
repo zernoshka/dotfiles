@@ -1,10 +1,21 @@
 #!/usr/bin/env just --justfile {{ template "just/module" . }}
 
-[group('github')]
-_gh-okay:
+[private]
+gh-ok:
     command -v gh >/dev/null 2>&1 || { echo "GitHub CLI is not installed; install it with brew install gh" >&2; exit 1; }
     gh auth status >/dev/null 2>&1 || { echo "gh is not logged in; run gh auth login" >&2; exit 1; }
 
+[private]
+ssh-gh-ok:
+    #!/usr/bin/env bash
+    output="$(ssh -T -o BatchMode=yes -o ConnectTimeout=5 git@github.com 2>&1 || :)"
+    echo "$output"
+    [[ "$output" == *"successfully authenticated"* ]] || {
+        echo "SSH authentication with GitHub failed" >&2
+        exit 1
+    }
+
+# Checks that gh is logged in and ssh keys are setup
 [group('github')]
-status: _gh-okay
+status: gh-ok ssh-gh-ok
     @echo "Okay!"
