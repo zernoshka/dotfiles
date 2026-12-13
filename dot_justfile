@@ -9,7 +9,6 @@ set export
 
 home := env_var_or_default("HOME", justfile_directory())
 conf := join(home, ".config", "just")
-shell := env_var_or_default('SHELL', '/bin/sh')
 
 # Print out all variables
 [private]
