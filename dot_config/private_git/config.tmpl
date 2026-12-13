@@ -27,6 +27,17 @@
     #   not a reliable way to enforce checks
     hooksPath = /dev/null
 
+    # Store global exclusions into a custom file.
+    excludesfile = ~/.config/git/ignore
+
+    # Make `git rebase` safer on macOS.
+    # See http://www.git-tower.com/blog/make-git-rebase-safe-on-osx/
+    trustctime = false
+
+    # Speed up commands involving untracked files such as `git status`.
+    # See https://git-scm.com/docs/git-update-index#_untracked_cache
+    untrackedCache = true
+
 [init]
     defaultBranch = main
 
@@ -170,7 +181,7 @@
     renames = true
 
 [fetch]
-    # Prune branches deleted on origin upon fetch
+    # Remove any remote-tracking references that no longer exist on the remote.
     prune = true
 
 [help]
@@ -187,12 +198,14 @@
 [rebase]
     # Automatically squashes commits marked with `fixup!` or `squash!`
     autoSquash = true
-    # Automatically stash on rebase, then pop. Allows you to rebase on dirty worktree
+    # Create a temporary stash entry before the operation begins.
     autoStash = true
 
 [merge]
     # Makes diffs 3-way, by including the code before either current or incoming change.
     conflictstyle = zdiff3
+    # Include summaries of merged commits in newly created merge commit messages.
+    log = true
 
 [url "git@github.com:{{ .gitUser }}/"]
   insteadOf = "https://github.com/{{ .gitUser }}/"
