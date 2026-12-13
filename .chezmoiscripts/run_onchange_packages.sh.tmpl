@@ -8,7 +8,7 @@
 
 cargo_packages=(
   just
-  cargo-install-update
+  yazi-build # https://yazi-rs.github.io/docs/installation#:~:text=Now%20you%20can%20install%20yazi%2Dbuild%20via%20cargo%2C%20which%20will%20in%20turn%20install%20yazi%2Dfm%20and%20yazi%2Dcli:
 )
 
 for package in "${cargo_packages[@]}"; do
@@ -26,6 +26,9 @@ for repo in "${cargo_git_packages[@]}"; do
   echo "Installing Cargo Git package: $repo..."
   cargo install --git "$repo" --force
 done
+
+# Yazi optional dependencies
+brew install ffmpeg-full sevenzip jq poppler fd ripgrep fzf zoxide resvg imagemagick-full
 
 
 # ---------------------------------------------------------------------------
