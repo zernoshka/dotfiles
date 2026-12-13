@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Installs Alacritty to the user applications directory
+{{ if eq .chezmoi.os "darwin" -}}
+# Triggered on new version:
+# {{ gitHubLatestReleaseAssetURL "alacritty/alacritty" "Alacritty-*.dmg" }}
+"{{ .chezmoi.sourceDir }}/install-dmg.sh" \
+    {{ gitHubLatestReleaseAssetURL "alacritty/alacritty" "Alacritty-*.dmg" | quote }} \
+    "Alacritty.app"
+{{ end -}}
