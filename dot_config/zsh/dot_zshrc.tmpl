@@ -6,7 +6,7 @@
 # Fixes issue where new lines were indented
 # use stty sane if problem persists
 if [[ -t 0 ]]; then
-    stty onlcr
+    stty sane && stty onlcr
 fi
 
 # HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"

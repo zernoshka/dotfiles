@@ -41,3 +41,9 @@ update:
 [group('chezmoi')]
 status:
     chezmoi status
+
+# Completely reset the terminal
+[group('chezmoi')]
+reset:
+    stty sane
+    exec "$SHELL" -l
