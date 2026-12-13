@@ -1,0 +1,2 @@
+mod system '.config/just/system.just'
+mod dotfiles '.config/just/dotfiles.just'

@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 # upgrade - run system and software update scripts
 
