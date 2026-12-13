@@ -65,7 +65,11 @@ function j-widget() {
             --height=80% \
             --layout=reverse \
             --border \
-            --header='Select a just recipe' \
+            --cycle \
+            --bind='ctrl-j:down,ctrl-k:up' \
+            --bind='ctrl-u:preview-half-page-up,ctrl-d:preview-half-page-down' \
+            --bind='ctrl-p:toggle-preview' \
+            --header=$' NAVIGATION  Ctrl-J/K: Move   Enter: Run   Esc: Cancel\n PREVIEW     Ctrl-U/D: Scroll   Ctrl-P: Toggle' \
             --preview='just --global-justfile --show {2}' \
             --preview-window='right:60%:wrap'
     ) || return
