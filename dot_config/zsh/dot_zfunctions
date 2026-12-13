@@ -1,9 +1,16 @@
-function j() {
-    if [[ $# -eq 0 ]]; then
-        command just --global-justfile --list --list-submodules
-    else
-        command just --global-justfile "$@"
-    fi
+function kit() {
+    case "$1" in
+        ""|choose|c|-c|--choose)
+            shift 2>/dev/null
+            command just --global-justfile --choose "$@"
+            ;;
+        help|h|-h|--help)
+            command just --global-justfile --list --list-submodules
+            ;;
+        *)
+            command just --global-justfile "$@"
+            ;;
+    esac
 }
 
 # Make a directory then cd inside of it
