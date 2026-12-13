@@ -107,6 +107,7 @@
     pl = pull
     ps = push
     psu = push -u origin HEAD
+    pf = push --force-with-lease
 
     # Stash
     ss = stash
@@ -136,6 +137,12 @@
     root = rev-parse --show-toplevel
     current = branch --show-current
     contributors = shortlog -sn
+
+    # Show current user
+    whoami = "!echo $(git config user.name) '<'$(git config user.email)'>'"
+
+    # Open lazygit
+    ui = "!lazygit"
 
     # Backup current branch
     backup-branch = "!f() { git branch \"$(git branch --show-current)-backup-$(date +%Y%m%d%H%M%S)\"; }; f"
