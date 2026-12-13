@@ -17,15 +17,7 @@ alias reload='exec $SHELL -l'
 alias cl='clear'
 
 # Chezmoi
-alias cm='chezmoi'
-cma() {
-    chezmoi apply || return
-    print ""
-    source "$XDG_CONFIG_HOME/zsh/.zshrc"
-}
-alias cmd='chezmoi diff'
-alias cmcd='cd "$(chezmoi source-path)"'
-alias cme='chezmoi edit'
+alias cm='kit dotfiles'
 
 # Atuin
 alias ah='atuin search'
