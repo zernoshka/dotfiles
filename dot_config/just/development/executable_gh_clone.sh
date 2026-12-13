@@ -1,9 +1,8 @@
-
 #!/usr/bin/env bash
 set -euo pipefail
 
-command -v fzf >/dev/null 2>&1 || {
-    echo "fzf is not installed; install it with brew install fzf" >&2
+command -v fzf >/dev/null || {
+    echo "fzf is required (brew install fzf)" >&2
     exit 1
 }
 
@@ -12,38 +11,58 @@ username="$(gh api user --jq .login)"
 
 repos="$(gh repo list --limit 1000 \
     --json nameWithOwner \
-    --template '{{range .}}{{.nameWithOwner}}{{"\n"}}{{end}}' |
-    sort)"
+    --template '{{range .}}{{.nameWithOwner}}{{"\n"}}{{end}}' | sort)"
 
 [[ -n "$repos" ]] || {
     echo "No repositories found" >&2
     exit 1
 }
 
-repo="$(printf '%s\n' "$repos" | fzf \
-    --prompt="Clone repo > " \
-    --height=40% \
-    --reverse \
-    --border)" || exit 0
+selected=()
 
-[[ -n "$repo" ]] || exit 0
-
-owner="${repo%%/*}"
-name="${repo#*/}"
-
-if [[ "$owner" == "$username" ]]; then
-    target="$destination/$name"
+if (( $# == 0 )); then
+    repo="$(printf '%s\n' "$repos" | fzf \
+        --prompt="Clone > " --height=40% --reverse --border)" || exit 0
+    [[ -n "$repo" ]] && selected+=("$repo")
 else
-    target="$destination/$owner/$name"
+    for term in "$@"; do
+        matches="$(printf '%s\n' "$repos" | fzf --filter="$term")"
+        count="$(printf '%s\n' "$matches" | grep -c . || true)"
+
+        case "$count" in
+            0)
+                echo "No matches for: $term" >&2
+                continue
+                ;;
+            1)
+                selected+=("$matches")
+                ;;
+            *)
+                repo="$(printf '%s\n' "$matches" | fzf \
+                    --prompt="Clone ($term) > " \
+                    --height=40% --reverse --border)" || continue
+                [[ -n "$repo" ]] && selected+=("$repo")
+                ;;
+        esac
+    done
 fi
 
-if [[ -e "$target" ]]; then
-    echo "Repository already exists: $target" >&2
-    exit 1
-fi
+for repo in "${selected[@]}"; do
+    owner="${repo%%/*}"
+    name="${repo#*/}"
 
-mkdir -p "$(dirname "$target")"
+    if [[ "$owner" == "$username" ]]; then
+        target="$destination/$name"
+    else
+        target="$destination/$owner/$name"
+    fi
 
-gh repo clone "$repo" "$target"
+    if [[ -e "$target" ]]; then
+        echo "Already exists: $target"
+        continue
+    fi
 
-echo "Cloned $repo into $target"
+    mkdir -p "$(dirname "$target")"
+    gh repo clone "$repo" "$target"
+    echo "Cloned $repo → $target"
+done

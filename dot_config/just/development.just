@@ -1,4 +1,5 @@
-#!/usr/bin/env just --justfile {{ template "just/module" . }}
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set default-list
 
 # Check that the github cli tool is installed and authenticated
 [private]
@@ -22,7 +23,7 @@ ssh-gh-ok:
 status: gh-ok ssh-gh-ok
     @echo "Okay!"
 
-# Clone a GitHub repo selected through dmenu
+# Clone one or more gh repos to the dev directory
 [group('github')]
-clone: gh-ok ssh-gh-ok
-    development/gh_clone.sh
+clone *TERMS: gh-ok ssh-gh-ok
+    development/gh_clone.sh {{ TERMS }}

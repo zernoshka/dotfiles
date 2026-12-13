@@ -1,4 +1,5 @@
-#!/usr/bin/env just --justfile {{ template "just/module" . }}
+set shell := ["bash", "-euo", "pipefail", "-c"]
+set default-list
 
 # Upgrade system
 upgrade:
