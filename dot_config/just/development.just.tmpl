@@ -1,10 +1,12 @@
 #!/usr/bin/env just --justfile {{ template "just/module" . }}
 
+# Check that the github cli tool is installed and authenticated
 [private]
 gh-ok:
     command -v gh >/dev/null 2>&1 || { echo "GitHub CLI is not installed; install it with brew install gh" >&2; exit 1; }
     gh auth status >/dev/null 2>&1 || { echo "gh is not logged in; run gh auth login" >&2; exit 1; }
 
+# Check that SSH keys are set up to authenticate with GitHub
 [private]
 ssh-gh-ok:
     #!/usr/bin/env bash
@@ -20,4 +22,7 @@ ssh-gh-ok:
 status: gh-ok ssh-gh-ok
     @echo "Okay!"
 
-# TODO: Create command to list any of my repos and clone
+# Clone a GitHub repo selected through dmenu
+[group('github')]
+clone: gh-ok ssh-gh-ok
+    development/gh_clone.sh
