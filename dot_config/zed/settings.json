@@ -102,6 +102,7 @@
     "YAML": ["*.yaml.tmpl", "*.yml.tmpl"],
     "Markdown": ["*.md.tmpl"],
     "Go": ["*.go.tmpl"],
+    "Just": ["*.just.tmpl"],
 
     "Git Ignore": ["dot_gitignore"],
     "Git Commit": ["gitmessage"],
@@ -138,7 +139,7 @@
   // ─────────────────────────────────────────────────────────────
 
   "title_bar": {
-    "show": "hide_in_full_screen",
+    "show": "always",
     "show_onboarding_banner": false,
     "show_sign_in": false,
     "show_user_menu": false,
