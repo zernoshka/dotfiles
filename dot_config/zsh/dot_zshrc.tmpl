@@ -75,3 +75,14 @@ function y() {
 	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
 	command rm -f -- "$tmp"
 }
+
+# Welcome message
+if [[ -o interactive && -z "$KIT_MOTD_SHOWN" ]]; then
+    export KIT_MOTD_SHOWN=1
+
+    echo
+    print -P "%F{cyan}Welcome!%f"
+    print -P "Use %F{green}kit%f to see available commands."
+    print -P "Press %F{green}⌃J%f to open the recipe chooser."
+    echo
+fi
