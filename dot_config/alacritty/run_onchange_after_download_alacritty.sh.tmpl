@@ -3,7 +3,7 @@
 {{ if eq .chezmoi.os "darwin" -}}
 # Triggered on new version:
 # {{ gitHubLatestReleaseAssetURL "alacritty/alacritty" "Alacritty-*.dmg" }}
-"{{ .chezmoi.sourceDir }}/install-dmg.sh" \
+"{{ .chezmoi.sourceDir }}/scripts/install-dmg.sh" \
     {{ gitHubLatestReleaseAssetURL "alacritty/alacritty" "Alacritty-*.dmg" | quote }} \
     "Alacritty.app"
 {{ end -}}
