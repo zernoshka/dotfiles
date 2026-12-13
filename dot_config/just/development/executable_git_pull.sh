@@ -3,6 +3,7 @@ set -uo pipefail
 
 destination="$HOME/Developer"
 failed=0
+parallel_jobs=4
 
 pull_repo() {
     local git_dir="$1"
@@ -23,7 +24,7 @@ pull_repo() {
 export -f pull_repo
 
 find "$destination" -type d -name .git -prune -print0 |
-    xargs -0 -P 4 -I {} bash -c 'pull_repo "$@"' _ {} || failed=1
+    xargs -0 -P $parallel_jobs -I {} bash -c 'pull_repo "$@"' _ {} || failed=1
 
 if (( failed )); then
     echo "Some repositories failed to pull." >&2

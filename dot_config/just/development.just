@@ -33,3 +33,4 @@ clone *TERMS: gh-ok ssh-gh-ok
 [timestamp('%H:%M:%S%.3f')]
 pull:
     development/git_pull.sh
+    @echo "Done"
