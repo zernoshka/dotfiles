@@ -27,3 +27,9 @@ status: gh-ok ssh-gh-ok
 [group('github')]
 clone *TERMS: gh-ok ssh-gh-ok
     development/gh_clone.sh {{ TERMS }}
+
+# Fetch all remotes and fast-forward the current branch
+[group('git')]
+[timestamp('%H:%M:%S%.3f')]
+pull:
+    development/git_pull.sh
