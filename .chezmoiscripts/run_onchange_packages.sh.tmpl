@@ -1,137 +1,152 @@
 #!/usr/bin/env bash
+# Declarative package installation.
+# Chezmoi executes this script when the file changes.
 
-# This file declaratively installs packages. If it has changed between chezmoi applications,
-# this script will be executed.
-#
-dev_packages=(
-  # Docker
-  # docker docker-compose
-  # Python
-  # uv pipx python
-  # Git
-  gh
-  jesseduffield/lazygit/lazygit git-delta
-  # Data
-  jq xan
-  # up
+# ---------------------------------------------------------------------------
+# Cargo
+# ---------------------------------------------------------------------------
+
+cargo_packages=(
+  just
+  cargo-install-update
 )
-# brew tap oven-sh/bun
-# brew tap omnisharp/omnisharp-roslyn
-for package in "${dev_packages[@]}"; do
-  echo "Installing dev package: $package..."
-  $(which brew) install --quiet "$package" || echo "Failed: $package"
+
+for package in "${cargo_packages[@]}"; do
+  echo "Installing Cargo package: $package..."
+  cargo install --locked --force "$package"
 done
 
-# Install the latest version of Node
-# NODE_LATEST="$(fnm list-remote | tail -1 | sed 's/^v//')"
-# fnm install "$NODE_LATEST"
-# fnm default "$NODE_LATEST"
+# Git repositories
+cargo_git_packages=(
+  https://github.com/zernoshka/dicephrase
+  https://github.com/zernoshka/kestrel
+)
 
-# Symlink Omnnisharp
-# ln -s $(which OmniSharp) ~/.local/bin/omnisharp
+for repo in "${cargo_git_packages[@]}"; do
+  echo "Installing Cargo Git package: $repo..."
+  cargo install --git "$repo" --force
+done
 
-{{- if eq .chezmoi.os "linux" }}
-# Install 1Password on Linux
-# brew tap "ublue-os/tap"
-# brew install --cask 1password-gui-linux
-{{- end }}
 
-#
-# Brew packages
+# ---------------------------------------------------------------------------
+# Homebrew
+# ---------------------------------------------------------------------------
+
 brew_packages=(
-  # shells
-  bash zsh
-  # shell enhancements
-  atuin fzf fd bat ripgrep
-  # development
-  git tmux tz
-  # xh - great curl alternative
-  zellij
-  # https://github.com/ducaale/xh
-  # xh
-  # starship - fast, configurable terminal prompt written in Rust
-  starship
-  # trippy - ping and traceroute in one
-  # trippy
-  # eza - drop-in replacement for ls
+  # Shells
+  bash
+  zsh
+  atuin
+
+  # CLI utilities
+  fzf
+  fd
+  bat
+  ripgrep
+  xh
+  jq
+  xan
   eza
-  # asciinema - used to create a textual video of a terminal sesssion
-  # agg - used to convert asciicast format to gif
-  # asciinema agg
-  {{- if (eq .sysarea "home")}}
-  ffmpeg pandoc
+  zellij
+  starship
+  gh
+  git-delta
+  jesseduffield/lazygit/lazygit
+
+  {{- if eq .sysarea "home" }}
+  # Home
+  ffmpeg
+  pandoc
   {{- end }}
 
-  {{- if (eq .sysarea "work")}}
+  {{- if eq .sysarea "work" }}
+  # Work
   # awscli
   # kubernetes-cli
   # mysql-client
   {{- end }}
 
-  {{- if or (eq .sysarea "home") (eq .sysarea "work")}}
-    btop
-    mosh
-    sevenzip
+  {{- if or (eq .sysarea "home") (eq .sysarea "work") }}
+  btop
+  mosh
+  sevenzip
   {{- end }}
 
   {{- if eq .chezmoi.os "linux" }}
-    {{- if or (eq .sysarea "server") (eq .sysarea "devcontainer")}}
-      # xsel works better when sshing into a container
-      xsel
+    {{- if or (eq .sysarea "server") (eq .sysarea "devcontainer") }}
+  # xsel works better over SSH into containers
+  xsel
     {{- else }}
-      xclip
+  xclip
     {{- end }}
   {{- end }}
-
 )
-brew tap "jesseduffield/lazygit"
-brew tap "nikitabobko/tap"
+
+brew tap jesseduffield/lazygit
+brew tap nikitabobko/tap
+
 for package in "${brew_packages[@]}"; do
-  echo "Installing brew package: $package..."
-  $(which brew) install --quiet "$package" || echo "Failed: $package"
+  echo "Installing Homebrew package: $package..."
+  brew install --quiet "$package" || echo "Failed: $package"
 done
 
-# Use the correct Neovim version
+
+# ---------------------------------------------------------------------------
+# Neovim
+# ---------------------------------------------------------------------------
+
 bob install 0.11.6
 bob use 0.11.6
 
+
 {{- if eq .chezmoi.os "darwin" }}
-# Install cask packages, available on MacOS
+
+# ---------------------------------------------------------------------------
+# macOS applications
+# ---------------------------------------------------------------------------
+
 brew_casks=(
-  ghostty
   obsidian
-  # firefox
-  # bitwarden
-{{- if eq .sysarea "home"}}
+
+  {{- if eq .sysarea "home" }}
   iina
-  # discord
   scrivener
   calibre
   cryptomator
-{{- end }}
+  {{- end }}
 )
+
 for package in "${brew_casks[@]}"; do
-  echo "Installing brew cask: $package..."
-  $(which brew) install --cask --quiet "$package" || echo "Failed: $package"
+  echo "Installing Homebrew cask: $package..."
+  brew install --cask --quiet "$package" || echo "Failed: $package"
 done
 
 
-{{- if eq .sysarea "home"}}
-# # Install apps from the MacOS app store
+{{- if eq .sysarea "home" }}
+
+# Mac App Store
 apps=(
-  904280696    # Things 3
-  937984704    # Amphetamine
+  904280696  # Things 3
+  937984704  # Amphetamine
 )
+
 brew install mas
-for package in "${apps[@]}"; do
-  echo "Installing App store app: $package..."
-  mas install "$package"
+
+for app in "${apps[@]}"; do
+  echo "Installing App Store app: $app..."
+  mas install "$app"
 done
+
 {{- end }}
 {{- end }}
+
 
 {{- if eq .chezmoi.os "linux" }}
-# Flatpak packages on Linux
+
+# ---------------------------------------------------------------------------
+# Flatpak
+# ---------------------------------------------------------------------------
+
 flatpak_packages=(
   com.discordapp.Discord
   com.spotify.Client
@@ -139,51 +154,15 @@ flatpak_packages=(
   it.mijorus.gearlever
   com.libreoffice.LibreOffice
   org.zealdocs.Zeal
-  {{- if eq .sysarea "home"}}
-    org.remmina.Remmina
-    it.fabiodistasio.AntaresSQL
-    org.chromium.Chromium
-  {{- end }}
+  org.chromium.Chromium
 )
-flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+flatpak remote-add --if-not-exists flathub \
+  https://flathub.org/repo/flathub.flatpakrepo
+
 for package in "${flatpak_packages[@]}"; do
   echo "Installing Flatpak package: $package..."
-  flatpak install -y flathub "$package"
+  flatpak install --or-update -y flathub "$package"
 done
+
 {{- end }}
-
-python_packages=(
-)
-for package in "${python_packages[@]}"; do
-  echo "Installing Python tool through uv: $package..."
-  uv tool install $package
-done
-
-
-cargo_packages=(
-  # lazyllama
-)
-for package in "${cargo_packages[@]}"; do
-  echo "Installing Cargo tool: $package..."
-  cargo install --locked $package
-done
-
-#### USER SCRIPTS
-cargo_userscripts=()
-for package in "${cargo_userscripts[@]}"; do
-  echo "Installing Cargo userscript: $package..."
-  cargo install --git https://github.com/zernoshka/scripts $package --force
-done
-
-# {{- if eq .sysarea "work"}}
-# cargo install --git https://github.com/zernoshka/mt --force
-# {{- end }}
-
-# sh_userscripts=(
-#   # git-reword
-# )
-# for package in "${sh_userscripts[@]}"; do
-#   echo "Installing sh userscript: $package..."
-#   curl -L -o ~/bin/$package https://raw.githubusercontent.com/zernoshka/scripts/main/$package.sh
-#   chmod +x ~/bin/$package
-# done
