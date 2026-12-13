@@ -1,16 +1,92 @@
 function kit() {
     case "$1" in
-        ""|choose|c|-c|--choose)
-            shift 2>/dev/null
-            command just --global-justfile --choose "$@"
-            ;;
-        help|h|-h|--help)
+        ""|help|h|-h|--help)
             command just --global-justfile --list --list-submodules
+            echo
+            echo "Press ⌃J to open the recipe chooser."
             ;;
         *)
             command just --global-justfile "$@"
             ;;
     esac
+}
+function j-widget() {
+    local selected
+    local listing
+
+    listing=$(command just --global-justfile --list --list-submodules) || return
+
+    selected=$(
+        printf '%s\n' "$listing" |
+        awk '
+            /^Available recipes:/ { next }
+
+            {
+                indent = match($0, /[^ ]/) - 1
+                line = substr($0, indent + 1)
+
+                if (indent == 4 && line ~ /:$/) {
+                    module = line
+                    sub(/:$/, "", module)
+                    group = ""
+                    next
+                }
+
+                if (line ~ /^\[[^]]+\]$/) {
+                    group = line
+                    gsub(/[][]/, "", group)
+                    next
+                }
+
+                if (indent >= 4 && line !~ /^\[/ && line !~ /:$/) {
+                    recipe = line
+                    sub(/[[:space:]]+#.*/, "", recipe)
+                    sub(/[[:space:]].*/, "", recipe)
+
+                    if (recipe == "") next
+
+                    if (module != "") {
+                        target = module " " recipe
+                        display = module
+                        if (group != "") display = display " " group
+                        display = display " " recipe
+                    } else {
+                        target = recipe
+                        display = recipe
+                    }
+
+                    print display "\t" target
+                }
+            }
+        ' |
+        fzf \
+            --delimiter='\t' \
+            --with-nth=1 \
+            --height=80% \
+            --layout=reverse \
+            --border \
+            --header='Select a just recipe' \
+            --preview='just --global-justfile --show {2}' \
+            --preview-window='right:60%:wrap'
+    ) || return
+
+    [[ -z "$selected" ]] && return
+
+    local target="${selected#*$'\t'}"
+
+    BUFFER="kit ${(z)target}"
+    zle accept-line
+}
+
+zle -N j-widget
+bindkey '^J' j-widget
+
+function j() {
+    if [[ -n "$ZLE" ]]; then
+        j-widget
+    else
+        echo "Run j using the Ctrl+J shortcut."
+    fi
 }
 
 # Make a directory then cd inside of it
