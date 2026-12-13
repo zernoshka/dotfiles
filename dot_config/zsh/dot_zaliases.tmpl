@@ -18,7 +18,11 @@ alias cl='clear'
 
 # Chezmoi
 alias cm='chezmoi'
-alias cma='chezmoi apply && source $XDG_CONFIG_HOME/zsh/.zshrc'
+cma() {
+    chezmoi apply || return
+    print ""
+    source "$XDG_CONFIG_HOME/zsh/.zshrc"
+}
 alias cmd='chezmoi diff'
 alias cmcd='cd "$(chezmoi source-path)"'
 alias cme='chezmoi edit'

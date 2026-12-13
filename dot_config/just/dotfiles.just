@@ -1,6 +1,6 @@
 # Apply dotfiles then source shell config
 apply:
-    chezmoi apply && source ~/.zsh/.zshrc
+    cd "$HOME" && chezmoi apply && exec "$SHELL" -l
 
 # Open dotfiles source directory
 edit:
