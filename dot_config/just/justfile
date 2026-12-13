@@ -1,0 +1,19 @@
+set default-list := true
+
+# System administration
+mod system 'recipes/system.just'
+
+# # Package management
+# mod packages 'recipes/packages.just'
+#
+# # Development tools
+# mod dev 'recipes/development.just'
+
+# Dotfiles
+mod dotfiles 'recipes/dotfiles.just'
+
+# # Containers
+# mod docker 'recipes/docker.just'
+#
+# # Maintenance
+# mod maintenance 'recipes/maintenance.just'
