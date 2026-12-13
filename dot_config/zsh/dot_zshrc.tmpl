@@ -2,11 +2,18 @@
 #
 # .zshrc is executed for interactive shells
 
+# Restore sane terminal settings
+# Fixes issue where new lines were indented
+# use stty sane if problem persists
+if [[ -t 0 ]]; then
+    stty onlcr
+fi
+
 # HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
 HISTFILE=/dev/null
-mkdir -p "${HISTFILE:h}"
-SAVEHIST=10000
-HISTSIZE=10000
+# mkdir -p "${HISTFILE:h}"
+# SAVEHIST=10000
+# HISTSIZE=10000
 
 [ -f $XDG_CONFIG_HOME/zsh/.zfunctions ] && . $XDG_CONFIG_HOME/zsh/.zfunctions
 [ -f $XDG_CONFIG_HOME/zsh/.zaliases ] && . $XDG_CONFIG_HOME/zsh/.zaliases
@@ -57,7 +64,6 @@ fi;
 # autoload bashcompinit && bashcompinit
 # autoload -Uz compinit && compinit
 # complete -C 'aws_completer' aws
-
 
 {{ template "zsh/atuin.zsh.tmpl" . }}
 {{ template "zsh/starship.zsh.tmpl" . }}
