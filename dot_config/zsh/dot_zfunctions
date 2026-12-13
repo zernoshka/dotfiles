@@ -26,13 +26,6 @@ prefix() {
   awk -v tag="$tag" '{printf "%8s | %s\n", tag, $0}'
 }
 
-nvim-purge() {
-  echo "Purging Neovim config and plugin directories"
-  rm -rf ~/.config/nvim && echo "Purged config"
-  rm -rf ~/.local/share/nvim/lazy && echo "Purged lazy packages"
-  rm -rf ~/.local/share/nvim/mazon && echo "Purged mason packages"
-}
-
 # View largest disk usage
 alias largest='du -h 2> /dev/null | sort -hr | head -n20'
 
@@ -54,21 +47,6 @@ tm() {
   fi
 }
 
-
-clean_temp_files() {
-  # Define the directories and safely expand globs using zsh glob qualifiers
-  local -a dirs=(
-    ~/"Downloads/"*(N)
-    ~/"Pictures/Screenshots/"*(N)
-    ~/"Desktop/"*(N)
-  )
-
-  for item in "${dirs[@]}"; do
-    if [[ -e "$item" ]]; then
-      gio trash "$item" || true
-    fi
-  done
-}
 
 # jrnl
 # Zsh function wrapper for automated journaling with Git integration:
