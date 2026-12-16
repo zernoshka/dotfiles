@@ -1,0 +1,4 @@
+# ignore generated interactive shell scripts
+interactive.bash
+interactive.zsh
+.starship.*

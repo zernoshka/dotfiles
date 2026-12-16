@@ -1,0 +1,35 @@
+# Start ZSH
+command = /opt/homebrew/bin/zsh --login --interactive
+font-size = 13
+# font-thicken = true
+# font-thicken-strength = 40
+
+
+# Ghostty Configuration for JetBrainsMono Nerd Font Mono
+
+theme = "Kanagawa Dragon"
+
+# font-family = "CaskaydiaMono Nerd Font Mono"
+# font-family-italic = "CaskaydiaMono Nerd Font Mono Italic"
+# font-family-bold = "CaskaydiaMono Nerd Font Mono Bold"
+# font-family-bold-italic = "CaskaydiaMono Nerd Font Mono Bold Italic"
+font-family = "IoskeleyMonoTerm Nerd Font Mono"
+
+font-style = Regular
+font-style-bold = Bold
+font-style-italic = Italic
+font-style-bold-italic = Bold Italic
+font-feature = zero
+
+# Use xterm-256color to match tmux
+# Otherwise there is significant lag in Neovim
+# term = "xterm-256color"
+term = "xterm-ghostty"
+
+# Clipboard
+clipboard-read = allow
+clipboard-write = allow
+copy-on-select = true
+
+macos-titlebar-proxy-icon = hidden
+keybind = shift+enter=text:\x1b\r
