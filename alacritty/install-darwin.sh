@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+REPO_ROOT="$(git -C "$(dirname -- "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
 APP="$HOME/Applications/Alacritty.app/Contents/MacOS/alacritty"
 DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -11,4 +12,4 @@ latest_version="$(curl -fsSL https://api.github.com/repos/alacritty/alacritty/re
 
 url="https://github.com/alacritty/alacritty/releases/download/$latest_version/Alacritty-$latest_version.dmg"
 
-install-dmg "$url" "Alacritty.app"
+$REPO_ROOT/_dot/functions/darwin-extract-dmg.sh "$url" "Alacritty.app"
