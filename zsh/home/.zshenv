@@ -5,3 +5,6 @@ export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 source "$HOME/.profile"
 
 typeset -U path PATH
+
+source "$DOTFILES/_dot/env.sh"
+dot_env zsh

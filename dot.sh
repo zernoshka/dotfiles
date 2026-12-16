@@ -424,7 +424,7 @@ install_cmd() {
     declare -F post_install >/dev/null && post_install
 }
 
-bootstrap() {
+bootstrap_cmd() {
     declare -F bootstrap >/dev/null && bootstrap
 }
 
@@ -467,7 +467,7 @@ fi
 case "$COMMAND" in
     apply) apply ;;
     install) install_cmd ;;
-    bootstrap) bootstrap ;;
+    bootstrap) bootstrap_cmd ;;
     status) status ;;
     remove) remove ;;
     help) help ;;

@@ -2,6 +2,9 @@
 #
 # Inherits the parent environment; no need to source .profile.
 
+source "$DOTFILES/_dot/env.sh"
+dot_env bash
+
 # Interactive configuration
 [[ $- == *i* ]] || return
 
@@ -52,4 +55,4 @@ else
     bind -m emacs-standard '"\eOA": previous-history'
 fi
 
-source_topic_file interactive bash
+dot_interactive bash

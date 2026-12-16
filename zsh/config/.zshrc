@@ -149,4 +149,4 @@ fi
 # zsh-autosuggestions
 ZSH_AUTOSUGGEST_STRATEGY=(history)
 
-source_topic_file interactive zsh
+dot_interactive zsh
