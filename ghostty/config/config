@@ -1,5 +1,5 @@
 # Start ZSH
-command = /opt/homebrew/bin/zsh --login --interactive
+command = /usr/bin/env zsh --login --interactive
 font-size = 13
 # font-thicken = true
 # font-thicken-strength = 40

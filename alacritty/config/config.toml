@@ -1,9 +1,6 @@
 # Start ZSH
 [terminal]
-shell = { program = "/opt/homebrew/bin/zsh", args = [
-    "--login",
-    "--interactive",
-] }
+shell = { program = "/usr/bin/env", args = ["zsh", "--login", "--interactive"] }
 
 [font]
 size = 13
