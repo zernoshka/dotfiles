@@ -239,7 +239,7 @@ compile() {
 
         for f in "$@"; do
             echo
-            echo "# $(basename "$(dirname "$f")")"
+    echo "# Source: ${f#"$ROOT"/}"
             cat "$f"
         done
     } > "$tmp"
@@ -308,6 +308,8 @@ build_environments() {
 
 # Apply symlinks and regenerate shell environments.
 apply() {
+    declare -F pre_apply >/dev/null && pre_apply
+
     dbg "Collecting desired links"
     collect_links
 
@@ -316,6 +318,8 @@ apply() {
 
     dbg "Building environments"
     build_environments
+
+    declare -F post_apply >/dev/null && post_apply
 }
 
 # Display the current state without modifying anything.
@@ -376,6 +380,8 @@ remove() {
 
 # Install Homebrew packages and run topic-specific installation scripts.
 install_cmd() {
+    declare -F pre_install >/dev/null && pre_install
+
     [[ -f "$ROOT/Brewfile" ]] || return 0
 
     local line package topic dir f
@@ -415,6 +421,11 @@ install_cmd() {
             [[ -f "$f" ]] && execute bash "$f"
         done
     done < "$ROOT/Brewfile"
+    declare -F post_install >/dev/null && post_install
+}
+
+bootstrap() {
+    declare -F bootstrap >/dev/null && bootstrap
 }
 
 # Display command and option documentation.
@@ -428,6 +439,7 @@ Usage:
 Commands:
   apply       Apply dotfiles (default)
   install     Install packages and run install scripts
+  bootstrap   Run host bootstrap
   status      Show symlink and generated-file status
   remove      Remove a topic's managed links
   help        Show this help
@@ -444,10 +456,18 @@ Requires Bash 4+.
 EOF
 }
 
+# Load user-defined hooks.
+HOOKS="$ROOT/_scripts/hooks.sh"
+
+if [[ -f "$HOOKS" ]]; then
+    source "$HOOKS"
+fi
+
 # Dispatch the requested command.
 case "$COMMAND" in
     apply) apply ;;
     install) install_cmd ;;
+    bootstrap) bootstrap ;;
     status) status ;;
     remove) remove ;;
     help) help ;;
