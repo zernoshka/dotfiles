@@ -12,22 +12,22 @@ if OS.linux?
 end
 #
 # # Shell
-# brew "bash"
-# brew "zsh"
-# brew "tmux", postinstall: "#{Dir.home}/install/setup-tmux.sh"
-# brew "starship"
+brew "bash"
+brew "zsh"
+brew "tmux", postinstall: "#{Dir.home}/install/setup-tmux.sh"
+brew "starship"
 #
 # # CLI utilities
-# brew "fzf"
-# brew "fd"
-# brew "bat"
-# brew "ripgrep"
-# brew "jq"
-# brew "eza"
+brew "fzf"
+brew "fd"
+brew "bat"
+brew "ripgrep"
+brew "jq"
+brew "eza"
 #
 # # TUI Programs
 # brew "btop"
-# cargo "yazi-build"
+cargo "yazi-build" # @topic yazi
 #
 # # Git
 # brew "gh"
