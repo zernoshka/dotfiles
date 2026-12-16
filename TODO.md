@@ -1,33 +1,36 @@
-Dotfiles 2
+# Dotfiles 4
 
-Using GNU stow to manage dot files from a repo cross platform Linux and Mac.
+## Primitives
 
-- New branch in dotfiles (currently managed by chezmoi)
-- bin/
-- bin/dot -- Helper script
+1. link
+2. copy
+3. concat
+4. run
 
-Each app is a topic directory in the root of the repo.
-Each topic
+## dot cli
 
-- topic/path.sh -- sourced on /.profile
-- topic/*.zsh -- loaded into zshrc
-- topic/*.bash -- loaded into bashrc
-- topic/install.sh -- ran on install
-- topic/config/ -- symlinked to $XDG_CONFIG_HOME.
-- topic/home
+```
+dot                   # Apply
+dot s status [topic]  # Inspect
+dot a apply --dry-run # Preview
+dot i install         # Install dependencies
+dot x remove nvim     # Remove a topic
+dot e edit [optional/path/to/file]          -> open $ROOT/optional/path/to/file in $EDITOR
+dot r run (script)
+dot new <topic> [OPTIONS]
+  -c --config name
+  -b --brew 'brew "git"'
+  --zlogin
+  --bash
+  --install
+  --
+```
 
-How about platform-specific stuff?
-install-darwin.sh
-install-linux.sh
+## dot.toml
 
-## Thoughts
+Allows configuraton of:
 
-- Put system into /dot/
-- Check: Clashing file names
-
-- To install, symlink
-- Testing something Good
-- That there
-- There Is is something
-
-- Good test
+1. What files link to where
+2. Which files are copied and where
+3. Which file are concatenated
+4. What is run
