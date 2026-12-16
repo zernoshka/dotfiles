@@ -18,8 +18,8 @@ printf '%s\n' \
     'auth       sufficient     pam_tid.so' \
     | sudo tee /etc/pam.d/sudo_local >/dev/null
 
-# Restart tmux so new sessions use the updated PAM configuration.
-tmux kill-server 2>/dev/null || true
-
 # Require Touch ID for FIDO2 authentication.
 defaults write com.apple.security.FIDO2 TouchIDRequired -bool true
+
+# Restart tmux so new sessions use the updated PAM configuration.
+tmux kill-server 2>/dev/null || true
