@@ -19,3 +19,15 @@ Each topic
 How about platform-specific stuff?
 install-darwin.sh
 install-linux.sh
+
+## Thoughts
+
+- Put system into /dot/
+- Check: Clashing file names
+
+- To install, symlink
+- Testing something Good
+- That there
+- There Is is something
+
+- Good test

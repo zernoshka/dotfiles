@@ -95,34 +95,33 @@
     },
   },
 
-  // Custom file associations for chezmoi templates
-  "file_types": {
-    "TOML": ["*.toml.tmpl"],
-    "JSON": ["*.json.tmpl"],
-    "JSONC": ["*/zed/**/*.json"],
-    "YAML": ["*.yaml.tmpl", "*.yml.tmpl"],
-    "Markdown": ["*.md.tmpl"],
-    "Go": ["*.go.tmpl"],
-    "Just": ["*.just.tmpl"],
+  "auto_install_extensions": ["ghostty", "toml", "kdl", "lua", "git-firefly", "ini", "env"],
 
-    "Git Ignore": ["*/git/ignore", "dot_gitignore"],
-    "Git Commit": ["*/git/message", "gitmessage"],
-    "Git Config": ["*/git/config", "dot_config/git/config*.tmpl"],
+  "file_types": {
+    "JSONC": ["**/{zed/config,zed}/settings.json"],
+
+    "Git Attributes": ["**/{git/config,git}/attributes"],
+    "Git Ignore": ["**/{git/config,git}/{gitignore,ignore}"],
+    "Git Commit": ["**/{git/config,git}/{gitmessage,message}"],
+    "Git Config": ["**/{git/config,git}/{gitconfig,config}", "**/{git/config,git}/config.*"],
+
+    "Ghostty": ["**/ghostty/{config,config/config}"],
+    "KDL": ["kdl"],
 
     "Shell Script": [
+      "tmux.conf",
       "**/bin/**",
-      "bin/**",
       ".bashrc",
       "*.sh.tmpl",
       "*.zsh.tmpl",
-      "dot_zshrc",
-      "dot_zprofile",
-      "dot_zfunctions",
-      "dot_zaliases.tmpl",
-      "dot_profile.tmpl",
-      "dot_zshenv",
-      "dot_bashrc",
-      "dot_local/bin/**",
+      ".zshrc",
+      ".zprofile",
+      ".zfunctions",
+      ".zaliases.tmpl",
+      ".profile.tmpl",
+      ".zshenv",
+      ".bashrc",
+      ".local/bin/**",
     ],
   },
 
