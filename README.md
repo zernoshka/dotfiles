@@ -1,17 +1,87 @@
-# dotfiles
+# Dotfiles
 
-Almost all configuration that a package needs should be contained within the directory.
+A simple, topic-based dotfiles manager.
 
-- `install.sh`: if present, runs after install
-- `env.sh`: if present, runs on ~/.profile
-- `login.sh`: if present, runs once on login shell
-- `home/*`: if present, is symlinked to `$HOME/*`
-- `config/*`: if present, is symlinked to `$XDG_CONFIG_HOME/{topic}/*`
-- `bin/*`: if present, is symlinked `$HOME/.local/bin/*`
+Each topic is self-contained: configuration, shell integration, binaries, and installation scripts live together.
 
-## Rules
+## Structure
 
-1. Append `-darwin` or `-linux` to the above special scripts to execute on a target platform.
-2. Append `.sh` to run on all shells, `.bash` to run only in bash, and `.zsh` to run only in zsh.
-3. Manage `$PATH` through `shell/home/.profile`, so that it can be ordered.
-4. Use `Brewfile` to install packages.
+```text
+.
+├── _bootstrap/     # Machine setup scripts
+├── _dot/           # Dotfiles manager
+├── shell/
+│   ├── home/       # Files linked into $HOME
+│   ├── env.sh      # Shared shell environment
+│   ├── env.bash    # Bash-specific environment
+│   └── login.sh    # Login shell configuration
+├── git/
+│   ├── config/     # Linked into $XDG_CONFIG_HOME/git
+│   ├── home/       # Linked into $HOME
+│   └── install.sh  # Installation script
+├── nvim/
+│   └── config/
+└── Brewfile
+```
+
+Directories beginning with `_` are reserved for infrastructure and are not treated as topics.
+
+## Conventions
+
+Each topic can contain:
+
+| Path                | Behaviour                                 |
+| ------------------- | ----------------------------------------- |
+| `install.sh`        | Runs after package installation           |
+| `install-darwin.sh` | macOS-specific installation               |
+| `install-linux.sh`  | Linux-specific installation               |
+| `env.sh`            | Shared shell environment                  |
+| `env-darwin.sh`     | macOS-specific environment                |
+| `env.bash`          | Bash-specific environment                 |
+| `env.zsh`           | Zsh-specific environment                  |
+| `login.sh`          | Shared login shell configuration          |
+| `home/*`            | Symlinked into `$HOME`                    |
+| `config/*`          | Symlinked into `$XDG_CONFIG_HOME/{topic}` |
+| `bin/*`             | Symlinked into `$HOME/.local/bin`         |
+
+Shell scripts can use `.bash` or `.zsh` suffixes to target individual shells. Platform-specific variants use `-darwin` or `-linux`.
+
+Shared shell scripts are compiled together with their platform and shell-specific counterparts into `$XDG_STATE_HOME/dot/`.
+
+Manage `$PATH` through `shell/home/.profile` to control ordering.
+
+## Installation
+
+Run the bootstrap scripts in `_bootstrap/` to prepare a new machine, then apply the dotfiles.
+
+Use `Brewfile` to manage Homebrew dependencies. Topic-specific installation scripts run after package installation.
+
+## Usage
+
+```bash
+# Apply everything
+./_dot/dot.sh
+
+# Preview changes
+./_dot/dot.sh apply --dry-run --debug
+
+# Install packages
+./_dot/dot.sh install
+
+# Inspect current state
+./_dot/dot.sh status
+
+# Remove a topic's links
+./_dot/dot.sh remove nvim
+
+# Replace conflicting files
+./_dot/dot.sh apply --force
+
+# Skip conflicting files
+./_dot/dot.sh apply --skip
+
+# Use another repository
+./_dot/dot.sh --root ~/src/dotfiles apply
+```
+
+Requires Bash 4 or newer.
