@@ -1,9 +1,2 @@
-!/.gitignore
-/.chezmoidata
-!/.chezmoi*
-dot_aws/config
-age-identity.txt
-**/.DS_Store
-# Homebrew
+git/gitconfig.local.symlink
 Brewfile.lock.json
-tmp

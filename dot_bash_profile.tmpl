@@ -1,8 +1,0 @@
-#!/usr/bin/env bash
-
-# Shared environment
-[[ -f ~/.profile ]] && source ~/.profile
-
-# Initialize Homebrew once per login shell.
-{{ template "homebrew-init" . }}
-export PATH="$HOME/.local/share/bob/nvim-bin:$PATH"

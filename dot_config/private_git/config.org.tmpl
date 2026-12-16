@@ -1,5 +1,0 @@
-{{- if eq .sysarea "work" }}
-[user]
-    email = {{ .workEmail | quote }}
-    signingKey = ~/.ssh/git_org.pub
-{{- end }}

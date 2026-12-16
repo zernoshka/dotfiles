@@ -1,0 +1,251 @@
+#!/usr/bin/env bash
+#
+# bootstrap installs dotfiles.
+#
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+DOTFILES_ROOT="$(cd "$SCRIPT_DIR/.." && pwd -P)"
+XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+LOCAL_BIN="$HOME/.local/bin"
+
+case "$(uname -s)" in
+  Darwin) OS=darwin ;;
+  Linux)  OS=linux ;;
+  *) echo "Unsupported OS: $(uname -s)" >&2; exit 1 ;;
+esac
+
+# Symlink preferences
+overwrite_all=false
+backup_all=false
+skip_all=false
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+info() {
+  printf "  [ \033[00;34m..\033[0m ] %s\n" "$1"
+}
+
+user() {
+  printf "  [ \033[00;33m??\033[0m ] %s" "$1"
+}
+
+success() {
+  printf "  [ \033[00;32mOK\033[0m ] %s\n" "$1"
+}
+
+fail() {
+  printf "  [ \033[00;31mFAIL\033[0m ] %s\n" "$1" >&2
+  exit 1
+}
+
+# ---------------------------------------------------------------------------
+# Topic selection
+# ---------------------------------------------------------------------------
+
+TOPICS=()
+
+select_topics() {
+  local topic name
+
+  if [ "$#" -gt 0 ]; then
+    for name in "$@"; do
+      if [ ! -d "$DOTFILES_ROOT/$name" ]; then
+        fail "unknown topic: $name"
+      fi
+
+      TOPICS+=("$name")
+    done
+  else
+    for topic in "$DOTFILES_ROOT"/*/; do
+      [ -d "$topic" ] || continue
+      TOPICS+=("$(basename "$topic")")
+    done
+  fi
+
+  if [ "${#TOPICS[@]}" -eq 0 ]; then
+    fail "no topics found"
+  fi
+
+  info "selected topics: ${TOPICS[*]}"
+}
+
+# ---------------------------------------------------------------------------
+# Environment
+# ---------------------------------------------------------------------------
+
+setup_environment() {
+  info "setting up environment"
+
+  mkdir -p "$XDG_CONFIG_HOME"
+  mkdir -p "$LOCAL_BIN"
+  mkdir -p "$HOME/.local/share"
+
+  success "environment ready"
+}
+
+# ---------------------------------------------------------------------------
+# Symlinks
+# ---------------------------------------------------------------------------
+
+link_file() {
+  local src="$1"
+  local dst="$2"
+  local action=""
+
+  mkdir -p "$(dirname "$dst")"
+
+  if [ -L "$dst" ] && [ "$(readlink "$dst")" = "$src" ]; then
+    success "already linked $dst"
+    return 0
+  elif [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
+    ln -s "$src" "$dst"
+    success "linked $dst"
+    return 0
+  fi
+
+  if [ "$overwrite_all" = true ]; then
+    action=o
+  elif [ "$backup_all" = true ]; then
+    action=b
+  elif [ "$skip_all" = true ]; then
+    action=s
+  else
+    user "File exists: $dst"
+    printf "\n  [s]kip [S]kip all [o]verwrite [O]verwrite all [b]ackup [B]ackup all: "
+    read -r -n 1 action
+    printf "\n"
+  fi
+
+  case "$action" in
+    o)
+      rm -rf "$dst"
+      ;;
+    O)
+      overwrite_all=true
+      rm -rf "$dst"
+      ;;
+    b)
+      mv "$dst" "$dst.backup"
+      ;;
+    B)
+      backup_all=true
+      mv "$dst" "$dst.backup"
+      ;;
+    s)
+      success "skipped $dst"
+      return 0
+      ;;
+    S)
+      skip_all=true
+      success "skipped $dst"
+      return 0
+      ;;
+    *)
+      fail "invalid action"
+      ;;
+  esac
+
+  ln -s "$src" "$dst"
+  success "linked $dst"
+}
+
+link_directory() {
+  local src_dir="$1"
+  local dst_dir="$2"
+  local src dst
+
+  [ -d "$src_dir" ] || return 0
+
+  while IFS= read -r -d '' src; do
+    dst="$dst_dir/${src#"$src_dir/"}"
+    link_file "$src" "$dst"
+  done < <(
+    find "$src_dir" \( -type f -o -type l \) -print0
+  )
+}
+
+install_symlinks() {
+  info "installing symlinks"
+
+  local name topic src dst
+
+  for name in "${TOPICS[@]}"; do
+    topic="$DOTFILES_ROOT/$name"
+
+    # XDG configuration
+    if [ -d "$topic/config" ]; then
+      link_file "$topic/config" "$XDG_CONFIG_HOME/$name"
+    fi
+
+    # Home directory files
+    link_directory "$topic/home" "$HOME"
+
+    # Executables
+    if [ -d "$topic/bin" ]; then
+      while IFS= read -r -d '' src; do
+        if [ -f "$src" ] && [ ! -L "$src" ]; then
+          chmod u+x "$src"
+        fi
+
+        dst="$LOCAL_BIN/$(basename "$src")"
+        link_file "$src" "$dst"
+      done < <(
+        find "$topic/bin" -maxdepth 1 \( -type f -o -type l \) -print0
+      )
+    fi
+  done
+
+  success "symlinks installed"
+}
+
+# ---------------------------------------------------------------------------
+# Topic installers
+# ---------------------------------------------------------------------------
+
+install_topics() {
+  info "running topic installers"
+
+  local name topic script
+
+  for name in "${TOPICS[@]}"; do
+    topic="$DOTFILES_ROOT/$name"
+
+    for script in \
+      "$topic/install.sh" \
+      "$topic/install-$OS.sh"
+    do
+      [ -f "$script" ] || continue
+
+      info "$name: $(basename "$script")"
+
+      (
+        cd "$topic"
+        bash "$script"
+      )
+    done
+  done
+
+  success "topic installers complete"
+}
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+main() {
+  echo ''
+
+  select_topics "$@"
+
+  setup_environment
+  install_symlinks
+  install_topics
+
+  echo ''
+  success "all installed!"
+}
+
+main "$@"
