@@ -19,8 +19,8 @@ vimcmd_symbol = '[V](bold green)'
 style = "bold purple dimmed"
 
 [directory.substitutions]
-'~/Developer' = '~dev'
-'~/Developer/dotfiles' = '~dotfiles'
+'~/Code/gh/zernoshka' = '~dev'
+'~/Code/gh/zernoshka/dotfiles' = '~dotfiles'
 
 [git_branch]
 format = '[$symbol$branch(:$remote_branch)]($style) '

@@ -263,6 +263,7 @@ build() {
     done
 
     if ((${#files[@]})); then
+        execute rm -f "$dest"
         compile "$dest" "${files[@]}"
     elif [[ -e "$dest" ]]; then
         execute rm "$dest"
@@ -274,19 +275,31 @@ shell_scripts() {
     local kind="$1" shell="$2" f topic
     local files=()
 
-    for f in \
-        "$ROOT"/*/"$kind".sh \
-        "$ROOT"/*/"$kind-$OS".sh \
-        "$ROOT"/*/"$kind.$shell" \
-        "$ROOT"/*/"$kind-$OS.$shell"
-    do
-        [[ -f "$f" ]] || continue
+    if [[ "$shell" == "sh" ]]; then
+        for f in \
+            "$ROOT"/*/"$kind".sh \
+            "$ROOT"/*/"$kind-$OS".sh
+        do
+            [[ -f "$f" ]] || continue
 
-        topic="$(basename "$(dirname "$f")")"
-        [[ "$topic" == _* ]] && continue
+            topic="$(basename "$(dirname "$f")")"
+            [[ "$topic" == _* ]] && continue
 
-        files+=("$f")
-    done
+            files+=("$f")
+        done
+    else
+        for f in \
+            "$ROOT"/*/"$kind.$shell" \
+            "$ROOT"/*/"$kind-$OS.$shell"
+        do
+            [[ -f "$f" ]] || continue
+
+            topic="$(basename "$(dirname "$f")")"
+            [[ "$topic" == _* ]] && continue
+
+            files+=("$f")
+        done
+    fi
 
     printf '%s\n' "${files[@]}"
 }
@@ -296,10 +309,15 @@ build_environments() {
     local shell kind files
 
     for shell in bash zsh; do
-        for kind in env login; do
+        for kind in env login interactive; do
             dbg "Building $kind for $shell"
 
-            mapfile -t files < <(shell_scripts "$kind" "$shell")
+            mapfile -t files < <(
+                {
+                    shell_scripts "$kind" sh
+                    shell_scripts "$kind" "$shell"
+                }
+            )
 
             build "$STATE/$kind.$shell" "${files[@]}"
         done

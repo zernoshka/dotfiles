@@ -1,0 +1,115 @@
+# https://docs.atuin.sh/configuration/config/
+key_path = "$XDG_DATA_HOME/atuin/key"
+keymap_mode = "vim-normal"
+auto_sync = true
+workspaces = true
+dialect = "uk"
+secrets_filter = true
+history_filter = [
+    # Sensitive commands
+    "^bw( |$)",
+    "^pass( |$)",
+    "^op (read|item get)",
+    "^security find-generic-password",
+    "^dicephrase( |$)",
+
+    # Media downloads
+    "^yt-dlp",
+    "^yd-dlp",
+
+    # Navigation
+    '^cd( |$)',
+    '^z( |$)',
+    '^zi( |$)',
+    '^bd( |$)',
+    '^~($|/)',
+    '^~[a-zA-Z_-]+($|/)',
+
+    # Directory listings
+    "^ls$",
+    "^ll$",
+    "^la$",
+    "^l$",
+    "^eza$",
+    "^eza -[la]+$",
+    "^tree( |$)",
+
+    # Terminal housekeeping
+    "^rehash$",
+    "^clear$",
+    "^cls$",
+    "^reset$",
+    "^exit$",
+    "^logout$",
+
+    # Repetitive inspection
+    "^pwd$",
+    "^which ",
+    "^type ",
+
+    # Filter out --version and --help lookups
+    ".* --version$",
+    ".* --help$",
+
+    # Aliases
+    "^tm$",      # Opens tmux
+    '^zed \.$',
+    '^nvim \.$',
+    '^open \.$',
+
+    # Sourcing files
+    '^\. ',
+    '^source ',
+]
+cwd_filter = ["non-free_Linux_Distributions"]
+common_subcommands = [
+    "apt",
+    "cargo",
+    "cm",
+    "composer",
+    "dnf",
+    "docker",
+    "git",
+    "go",
+    "ip",
+    "kubectl",
+    "nix",
+    "nmcli",
+    "npm",
+    "pecl",
+    "pnpm",
+    "dotnet",
+    "podman",
+    "port",
+    "launchctl",
+    "systemctl",
+    "tmux",
+    "yarn",
+    "zellij",
+    "chezmoi",
+    "just",
+    "make",
+    "uv",
+    "bun",
+    "jrnl",
+    "brew",
+    "eza",
+    "gh",
+    "helm",
+    "npx",
+    "pip",
+    "pipx",
+    "python",
+    "ssh",
+    "terraform",
+    "tofu",
+    "vagrant",
+    "ansible",
+    "mise",
+    "atuin",
+]
+common_prefix = ["sudo"]
+
+[daemon]
+enabled = true
+autostart = true

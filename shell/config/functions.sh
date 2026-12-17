@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-set -euo pipefail
 
 # Copy stdin to clipboard
 if command -v pbcopy >/dev/null 2>&1; then
@@ -13,3 +12,12 @@ elif command -v xsel >/dev/null 2>&1; then
 elif command -v clip.exe >/dev/null 2>&1; then
     copy() { command clip.exe; }
 fi
+
+shellinfo() {
+    printf '%-15s %s\n' \
+        "Shell:" "$0" \
+        "Version:" "${BASH_VERSION:-${ZSH_VERSION:-unknown}}" \
+        "Interactive:" "$([[ $- == *i* ]] && echo yes || echo no)" \
+        "Login:" "$([[ -o login ]] 2>/dev/null && echo yes || echo no)" \
+        "Config:" "${ZDOTDIR:-$HOME}"
+}

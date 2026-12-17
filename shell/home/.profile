@@ -48,27 +48,38 @@ export DOCKER_CONFIG="${XDG_CONFIG_HOME}/docker"
 export NPM_CONFIG_USERCONFIG="${XDG_CONFIG_HOME}/npm/npmrc"
 
 # Appends a directory to the end of $PATH
-# Earlier entries take precedence
-path_append() { case ":$PATH:" in *":$1:"*) ;; *) PATH="${PATH:+$PATH:}$1" ;; esac; }
+# Later entries take precedence
+#
+# DEBUGGING COMMAND
+# zsh -lic 'echo "$PATH" | tr ":" "\n"'
+path_prepend() {
+    case ":$PATH:" in
+        *":$1:"*) ;;
+        *) PATH="$1${PATH:+:$PATH}" ;;
+    esac
+}
 
-path_append "$HOME/.local/bin"
-path_append "$HOME/bin"
-path_append "$CARGO_HOME/bin"
-path_append "$XDG_DATA_HOME/bob/nvim-bin"
-path_append "/opt/homebrew/bin"
-path_append "/home/linuxbrew/.linuxbrew/bin"
-path_append "/usr/local/bin"
-
+# Homebrew
 if command -v brew >/dev/null 2>&1; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
     export HOMEBREW_PREFIX="$(brew --prefix)"
     export HOMEBREW_CELLAR="$HOMEBREW_PREFIX/Cellar"
     export HOMEBREW_REPOSITORY="$HOMEBREW_PREFIX"
 
     export HOMEBREW_BUNDLE_FILE="$XDG_CONFIG_HOME/homebrew/Brewfile"
     export HOMEBREW_NO_ANALYTICS=1
+fi
 
-    path_append "$HOMEBREW_PREFIX/sbin"
-    path_append "$HOMEBREW_PREFIX/opt/rustup/bin"
+# Preferred PATH order (highest priority first).
+path_prepend "$XDG_DATA_HOME/bob/nvim-bin"
+path_prepend "$CARGO_HOME/bin"
+path_prepend "$HOME/bin"
+path_prepend "$HOME/.local/bin"
+
+if [ -n "${HOMEBREW_PREFIX:-}" ]; then
+    path_prepend "$HOMEBREW_PREFIX/opt/rustup/bin"
+    path_prepend "$HOMEBREW_PREFIX/sbin"
+    path_prepend "$HOMEBREW_PREFIX/bin"
 fi
 
 export PATH
