@@ -2,16 +2,23 @@
 key_path = "$XDG_DATA_HOME/atuin/key"
 keymap_mode = "vim-normal"
 auto_sync = true
-workspaces = true
 dialect = "uk"
-secrets_filter = true
+history_length = 100000
+# Store timestamps
+timestamp_format = "%Y-%m-%d %H:%M:%S"
+
+## which filter mode to use by default
+## possible values: "global", "host", "session", "directory", "workspace"
+## consider using search.filters to customize the enablement and order of filter modes
+filter_mode = "directory"
+workspaces = true
+
 history_filter = [
     # Sensitive commands
     "^bw( |$)",
     "^pass( |$)",
     "^op (read|item get)",
     "^security find-generic-password",
-    "^dicephrase( |$)",
 
     # Media downloads
     "^yt-dlp",
@@ -19,9 +26,6 @@ history_filter = [
 
     # Navigation
     '^cd( |$)',
-    '^z( |$)',
-    '^zi( |$)',
-    '^bd( |$)',
     '^~($|/)',
     '^~[a-zA-Z_-]+($|/)',
 
@@ -44,8 +48,6 @@ history_filter = [
 
     # Repetitive inspection
     "^pwd$",
-    "^which ",
-    "^type ",
 
     # Filter out --version and --help lookups
     ".* --version$",
@@ -60,6 +62,9 @@ history_filter = [
     # Sourcing files
     '^\. ',
     '^source ',
+
+    # Git
+    "^git status$",
 ]
 cwd_filter = ["non-free_Linux_Distributions"]
 common_subcommands = [
@@ -71,7 +76,6 @@ common_subcommands = [
     "docker",
     "git",
     "go",
-    "ip",
     "kubectl",
     "nix",
     "nmcli",
@@ -107,8 +111,102 @@ common_subcommands = [
     "ansible",
     "mise",
     "atuin",
+    "dot",
 ]
+secrets_filter = true
+secrets_filter_patterns = [
+    # Generic environment credentials
+    "PASSWORD",
+    "PASSWD",
+    "SECRET",
+    "CREDENTIAL",
+    "ACCESS_TOKEN",
+    "AUTH_TOKEN",
+    "BEARER_TOKEN",
+    "PRIVATE_KEY",
+
+    # Bitwarden
+    "BW_SESSION",
+
+    # pass
+    "PASSWORD_STORE",
+
+    # age
+    "AGE_SECRET_KEY",
+    "SOPS_AGE_KEY",
+
+    # MySQL / databases
+    "MYSQL_PWD",
+    "MYSQL_PASSWORD",
+    "DATABASE_URL",
+    "DB_PASSWORD",
+
+    # GitHub / GitLab
+    "GITHUB_TOKEN",
+    "GH_TOKEN",
+    "GITLAB_TOKEN",
+    "GITLAB_PRIVATE_TOKEN",
+
+    # Common service credentials
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_SESSION_TOKEN",
+    "NPM_TOKEN",
+    "DOCKER_AUTH_CONFIG",
+    "STRIPE_SECRET_KEY",
+]
+
+[security]
+redact_patterns = []
+sensitive_files = [
+    # Age / SOPS
+    "*.age",
+    "*.agekey",
+    "keys.txt",
+    ".sops.yaml",
+
+    # pass (password-store)
+    "~/.password-store/**",
+
+    # 1Password CLI
+    "~/.config/op/**",
+
+    # GitHub CLI
+    "~/.config/gh/hosts.yml",
+    "~/.config/glab-cli/config.yml",
+
+    # SSH custom private keys
+    "~/.ssh/personal",
+    "~/.ssh/work",
+    "~/.ssh/zernoshka",
+
+    # Application credentials
+    ".env",
+    ".env.*",
+    "*.secret",
+    "*.vault",
+
+    # Cloud credentials
+    "~/.aws/**",
+    "~/.config/gcloud/**",
+]
+
+
 common_prefix = ["sudo"]
+
+
+stats_common_subcommands = 10
+stats_common_prefix = 10
+
+# UI
+style = "full"
+inline_height = 0
+
+# Preview
+show_preview = true
+max_preview_height = 4
+
+[preview]
+strategy = "fixed"
 
 [daemon]
 enabled = true
