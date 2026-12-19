@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+shopt -s nullglob
+FILES=(~/Downloads/*.1pux)
+(( ${#FILES[@]} )) || { echo "No .1pux files found"; exit 1; }
+
+SOURCE=$(ls -t "${FILES[@]}" | head -1)
+OUTPUT="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Backups/1Password/$(date +%F)_1Password-Backup.1pux.age"
+
+mkdir -p "$(dirname "$OUTPUT")"
+
+echo "Encrypting $SOURCE..."
+rage -e -r "$(op read "$AGE_IDENTITY_OP/public key")" -o "$OUTPUT" "$SOURCE"
+
+echo "Verifying..."
+op read "$AGE_IDENTITY_OP/secret key" | rage -d -i - -o /dev/null "$OUTPUT"
+
+rm "$SOURCE"
+echo "Backup complete; original deleted."
