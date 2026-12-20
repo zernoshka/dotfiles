@@ -15,7 +15,7 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "One Dark"
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@
   "buffer_font_size": 14,
   "buffer_line_height": "comfortable",
   "buffer_font_features": {
-    "zero": true,
+    "zero": true
   },
 
   "ui_font_family": ".SystemUIFont",
@@ -52,7 +52,7 @@
   "indent_guides": {
     "enabled": true,
     "line_width": 1,
-    "active_line_width": 1,
+    "active_line_width": 1
   },
 
   "scroll_beyond_last_line": "vertical_scroll_margin",
@@ -68,7 +68,7 @@
     "use_smartcase_find": true,
     "use_system_clipboard": "always",
     // nice visual confirmation when yanking
-    "highlight_on_yank_duration": 150,
+    "highlight_on_yank_duration": 150
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -77,26 +77,32 @@
 
   "languages": {
     "Markdown": {
-      "soft_wrap": "bounded",
+      "soft_wrap": "bounded"
     },
     "Rust": {
       "formatter": "language_server",
-      "format_on_save": "on",
-    },
+      "format_on_save": "on"
+    }
   },
 
   "lsp": {
     "rust-analyzer": {
       "initialization_options": {
         "check": {
-          "command": "clippy",
-        },
-      },
-    },
+          "command": "clippy"
+        }
+      }
+    }
   },
-
-  "auto_install_extensions": ["ghostty", "toml", "kdl", "lua", "git-firefly", "ini", "env"],
-
+  "auto_install_extensions": {
+    "ghostty": true,
+    "toml": true,
+    "kdl": true,
+    "lua": true,
+    "git-firefly": true,
+    "ini": true,
+    "env": true
+  },
   "file_types": {
     "JSONC": ["**/{zed/config,zed}/settings.json"],
 
@@ -121,8 +127,8 @@
       ".profile.tmpl",
       ".zshenv",
       ".bashrc",
-      ".local/bin/**",
-    ],
+      ".local/bin/**"
+    ]
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -133,8 +139,8 @@
     "blinking": "terminal_controlled",
     "font_family": "IoskeleyMonoTerm Nerd Font Mono",
     "font_features": {
-      "zero": true,
-    },
+      "zero": true
+    }
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -146,11 +152,11 @@
     "show_onboarding_banner": false,
     "show_sign_in": false,
     "show_user_menu": false,
-    "show_user_picture": false,
+    "show_user_picture": false
   },
 
   "collaboration_panel": {
-    "button": false,
+    "button": false
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -164,12 +170,12 @@
     "favorite_models": [],
     "model_parameters": [],
     "sandbox_permissions": {
-      "allow_unsandboxed": false,
-    },
+      "allow_unsandboxed": false
+    }
   },
 
   "edit_predictions": {
-    "allow_data_collection": "no",
+    "allow_data_collection": "no"
   },
 
   // ─────────────────────────────────────────────────────────────
@@ -179,6 +185,6 @@
   "telemetry": {
     "diagnostics": false,
     "metrics": false,
-    "anthropic_retention": false,
-  },
+    "anthropic_retention": false
+  }
 }
