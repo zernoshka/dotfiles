@@ -1,7 +1,7 @@
 [user]
 	name = zernoshka
     email = "git@zern.dev"
-	signingkey = ~/.ssh/personal-signing.pub
+	signingkey = ~/.ssh/github.com/zernoshka/signing.pub
 
 [gpg]
 	format = ssh
