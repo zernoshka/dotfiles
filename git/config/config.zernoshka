@@ -1,0 +1,13 @@
+[user]
+	name = zernoshka
+    email = "git@zern.dev"
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIH2gVMsdFbPol4Y/EWKXpNcov5h8jKwNLm8jtF806PGf
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+
+[commit]
+	gpgsign = true
