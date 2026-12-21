@@ -37,7 +37,7 @@ desktop.ini
 
 # VIM
 [._]*.s[a-w][a-z]
-[._]s[a-w][a-z]
+[._]*.sw[a-p]
 *.un~
 Session.vim
 .netrwhist
