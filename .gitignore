@@ -1,2 +1,3 @@
 git/gitconfig.local.symlink
 Brewfile.lock.json
+ssh/home/.ssh/*-signing.pub
