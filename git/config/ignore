@@ -1,63 +1,47 @@
-# Personal .gitignore file
-#
-# Principles:
-# 1. No build artifacts
-# 2. No personal files
-# 3. No secrets
-# 4. Only what is needed
-
-# Hide most dot directories in the worktree root
-/.*/
-!.devcontainer/
-!.github/
-!.gitignore
-
-# macOS
+# OS-generated
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# Thumbnails
+.DS_Store?
+._*
 .Spotlight-V100
 .Trashes
-
-# Windows
+.AppleDB
+.AppleDesktop
 Thumbs.db
+Thumbs.db?
 desktop.ini
-*.cab
-*.msi
-*.msm
-*.msp
-*.pdb
+$RECYCLE.BIN/
+.directory
 
-# Linux
-.directory # KDE directory
-*~ # Some editors (Vim, Emacs, gedit) create backup files by appending tilde
-#*~ # (not a comment) ignores certain Emacs temporary backup files
-
-# VIM
-[._]*.s[a-w][a-z]
-[._]*.sw[a-p]
-*.un~
-Session.vim
-.netrwhist
-# *~
-
-# IDE
+# Editor-backups and temporary files
+*~
+*.tmp
+*.bak
+*.orig
+*.rej
 .vscode/
 .idea/
-*.swp
-*.swo
+*.sw?
+.*.un~
+Session.vim
 *.tmp
 *.bak
 .nvimlog
+Session.vim
+.netrwhist
 \ # NeoVim keeps creating files named \
 
-# Development
-*.db
+# Rust
+target/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
 *.secrets
-*.env
-.env.local
+*.secret
+*.db
+
+# Development
 *.sqlite
 *.sqlite3
 
@@ -74,14 +58,33 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-.venv
+.venv/
+venv/
+ENV/
 
 # Git
 .worktrees
 .wt
 
-# Claude
-.claude/worktrees
+# Claude Code
+.claude/worktrees/
 **/.claude/settings.local.json
 **/.claude/*.lock
 **/.claude/.cc-writes/
+
+# Logs #
+########
+*.log
+
+# Packages #
+############
+# it's better to unpack these files and commit the raw source
+# git has its own built in compression methods
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip

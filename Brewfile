@@ -33,7 +33,7 @@ cargo "yazi-build" # @topic yazi
 # # Git
 brew "gh"
 brew "git-delta"
-brew "jesseduffield/lazygit/lazygit", trusted: true
+brew "lazygit"
 #
 # File Management
 brew "sevenzip"
