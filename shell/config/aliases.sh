@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # cross-shell aliases
 
+alias zj='zellij attach --create'
+
 # Shell
 alias reload='exec $SHELL -l'
 alias cl='clear'

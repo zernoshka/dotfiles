@@ -54,12 +54,12 @@ web_client {
 // Choose the theme that is specified in the themes section.
 // Default: default
 //
-// theme "dracula"
+theme "kanagawa"
 
 // Theme to use when the host terminal reports a dark color palette.
 // Requires `theme_light` to also be set; otherwise `theme` is used.
 //
-// theme_dark "dracula"
+theme_dark "kanagawa"
 
 // Theme to use when the host terminal reports a light color palette.
 // Requires `theme_dark` to also be set; otherwise `theme` is used.
@@ -75,7 +75,7 @@ web_client {
 // Choose the base input mode of zellij.
 // Default: normal
 //
-// default_mode "locked"
+default_mode "locked"
 
 // Choose the path to the default shell that zellij will use for opening new panes
 // Default: $SHELL
@@ -119,7 +119,7 @@ web_client {
 //   - true (default, enabled)
 //   - false
 //
-// pane_frames false
+pane_frames true
 
 // Set the pane frame style when pane_frames is enabled
 // Options:
@@ -178,7 +178,7 @@ web_client {
 // Enable automatic copying (and clearing) of selection when releasing mouse
 // Default: true
 //
-// copy_on_select true
+copy_on_select true
 
 // Path to the default editor to use to edit pane scrollbuffer
 // Default: $EDITOR or $VISUAL
@@ -493,3 +493,6 @@ web_client {
 // Whether to show the current mode's keys in a corner while the bar that would show them is hidden
 // default is true
 // mode_hints_when_bars_hidden false
+
+keybinds preset="default" primary="Alt" secondary="Ctrl" {
+}

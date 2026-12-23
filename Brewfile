@@ -14,7 +14,8 @@ end
 # # Shell
 brew "bash"
 brew "zsh"
-brew "tmux" #, postinstall: "#{Dir.home}/.sh"
+brew "zellij"
+# brew "tmux" #, postinstall: "#{Dir.home}/.sh"
 brew "atuin"
 brew "starship"
 #
